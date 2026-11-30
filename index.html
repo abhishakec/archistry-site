@@ -376,6 +376,7 @@
         </div>
         <div>
           <details class="faq"><summary>Is it only for Salesforce?</summary><div>It is built and optimised for Salesforce work: the types, notation, icons and examples are all Salesforce. The engine itself is platform-neutral, so it can be adapted for other platforms.</div></details>
+          <details class="faq"><summary>Will it make things up?</summary><div>It uses what you give it and what your repo shows, and asks for the rest. When it has to fill gaps (example owners, counts or fields), the header says “(illustrative, confirm with the org)”, so nobody mistakes a placeholder for a fact.</div></details>
           <details class="faq"><summary>Can I use my company colours?</summary><div>Yes. Put a <code>brand.json</code> beside your spec. Palette and font follow your brand; notation such as crow’s feet and BPMN shapes stays standard.</div></details>
           <details class="faq"><summary>Why does every diagram have a grey header?</summary><div>It is the header card from the Salesforce Architects kit of parts: the title and a one-line description on the left, the key on the right. Set <code>"header": "banner"</code> or <code>"header": "title"</code> in the spec for another style.</div></details>
           <details class="faq"><summary>How do I update it?</summary><div>Run <code>npx skills update</code> if you installed with <code>npx skills add</code>, or <code>git pull</code> inside the folder if you cloned it.</div></details>
