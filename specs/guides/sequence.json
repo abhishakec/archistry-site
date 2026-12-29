@@ -1,0 +1,27 @@
+{
+  "title": "Salesforce Integration Sequence Diagram Example",
+  "h1": "Salesforce integration sequence diagram",
+  "description": "An order submission sequence with a synchronous credit check, a platform event hand-off to SAP through MuleSoft, replies and the declined branch.",
+  "answer": "Which calls keep your user waiting, and where does a rejected request end up? A sequence diagram shows the messages between people and systems in the order they happen, from top to bottom, so both questions are settled before a Salesforce integration is built.",
+  "when": [
+    "Before writing callout code, to settle what is synchronous and what can follow later.",
+    "When two teams build both ends of an interface and need the same view of request and reply.",
+    "While investigating a slow screen, because the calls the user waits for appear in order from top to bottom."
+  ],
+  "include": [
+    ["Participants left to right", "Put the initiator first and keep them to about six."],
+    ["Real operations", "Label arrows with calls such as POST /credit-checks or the event name."],
+    ["Sync against async", "Use different arrowheads and give every waiting call a reply or an error."],
+    ["Alternative branches", "Frame the declined or failed case with its condition."],
+    ["Transaction timing", "Mark events published after commit. In Apex, a callout after uncommitted database work fails."]
+  ],
+  "read": "The Sales Rep submits an order and waits while Sales Cloud asks MuleSoft, which asks the Credit Service. If credit is approved, the order is activated and the rep is told at once. Only then does Order_Activated__e start the SAP hand-off, ending with the SAP order number notification. If credit is declined, the order stays in Draft.",
+  "mistakes": [
+    ["Making the user wait for the slow system", "Reply once the decision is known, then send the ERP update in the background."],
+    ["Cramming several processes into one picture", "Split after about fifteen messages or by phase, so each diagram can be checked."]
+  ],
+  "faq": [
+    ["Sequence diagram or swimlane?", "A swimlane shows who does which business step. A sequence diagram shows the technical messages and their timing."]
+  ],
+  "related": ["integration-architecture", "oauth-flow", "business-process-detail"]
+}

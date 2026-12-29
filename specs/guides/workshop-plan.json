@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Discovery Workshop Agenda and Plan Example",
+  "h1": "Salesforce discovery workshop plan",
+  "description": "A three-day Salesforce discovery agenda with nine sessions, times, attendees and an output for each, from project vision through to a release plan.",
+  "answer": "A discovery workshop plan sets out which sessions run when, what each one covers, who attends and what it must produce. It protects the time of busy stakeholders and stops a Salesforce discovery from ending with many notes and no agreed scope.",
+  "when": [
+    "Before you send invitations, so each person sees only the sessions that need them.",
+    "When discovery has a fixed budget, because a visible agenda shows what will be covered and what will not.",
+    "With a new client team, to agree the outputs in advance and avoid surprises at sign-off."
+  ],
+  "include": [
+    ["A theme per day", "Move from context to problems to scope, so later decisions rest on earlier facts."],
+    ["A named output", "End each session with something concrete, such as a fit-gap list or a ranked backlog."],
+    ["The smallest useful audience", "Agents and technicians explain current work. Sponsors join for goals and priorities."],
+    ["Fixed times", "State start and end for every session. Where two run back to back, as on the second morning here, agree a short break inside the slot for notes."]
+  ],
+  "read": "Day 1 sets context with vision, stakeholders and personas, then an as-is walkthrough. Day 2 moves to journeys, value stream mapping and the to-be design. Day 3 closes with fit-gap review, prioritisation and a roadmap session for everyone. Each card names its output, so the Sponsor can see that Ranked backlog comes from the Prioritisation session.",
+  "mistakes": [
+    ["Starting with the to-be design", "Teams then defend ideas before they share a view of today. Walk through the current process first."],
+    ["Inviting everyone to everything", "Large rooms slow decisions and people stop coming. Invite by topic."]
+  ],
+  "faq": [
+    ["How long should a Salesforce discovery workshop be?", "It depends on scope. Three days suits this service example. A single process may need only a few sessions, while several clouds usually need more."]
+  ],
+  "related": ["discovery-mind-map", "stakeholder-map", "fit-gap-analysis"]
+}

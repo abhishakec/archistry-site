@@ -1,0 +1,55 @@
+{
+  "title": "Salesforce Swimlane Diagram: Quote to Order Example",
+  "h1": "Salesforce swimlane process diagram",
+  "description": "A BPMN-style swimlane example for quote to order, with a discount approval, credit check and SAP handover. See what to draw and which mistakes to avoid.",
+  "answer": "A business process detail diagram shows one sub-process step by step, with a swimlane for each role or system and a diamond for each decision. It settles who does what, and what happens when the answer is no, before anyone builds the automation.",
+  "when": [
+    "Before you configure an approval process, so the business agrees the threshold and the rejection route.",
+    "When users describe the same task differently, because an as-is map exposes where their versions split.",
+    "Before user acceptance testing, since each path through the diamonds is a candidate test case."
+  ],
+  "include": [
+    [
+      "One lane per actor",
+      "Give each role or system its own lane. A step sits in the lane of whoever performs it."
+    ],
+    [
+      "Labelled exits",
+      "Write Yes, No or the outcome on every line leaving a decision, and follow each one to an end."
+    ],
+    [
+      "Business wording",
+      "Say approval process or automation under a step. The sales team should be able to check the map."
+    ],
+    [
+      "Handovers to other systems",
+      "Name what crosses the boundary, such as order details going out and an order number coming back."
+    ]
+  ],
+  "read": "Start at Opportunity at Proposal in the Sales Rep lane. A discount above 15% goes to the Sales Manager, anything else goes straight to Send quote. A no from the manager or the customer returns to Revise quote. In SAP S/4HANA, a failed credit check passes to the Credit Analyst, who releases or rejects the order.",
+  "mistakes": [
+    [
+      "Drawing only the happy path",
+      "Add the rejections and loops. They are usually where the work and the arguments are."
+    ],
+    [
+      "Mixing today and tomorrow",
+      "Keep as-is and to-be in two diagrams. A reader cannot tell which steps already exist on a blended one."
+    ]
+  ],
+  "faq": [
+    [
+      "Is this a BPMN diagram?",
+      "It is BPMN-style: swimlanes, start and end events and decision diamonds. It is drawn for business readers, so do not expect the full BPMN symbol set."
+    ],
+    [
+      "How long should one diagram be?",
+      "Stay at about 20 steps or fewer. Beyond that, split the work into sub-processes and link them."
+    ]
+  ],
+  "related": [
+    "business-process-overview",
+    "state-lifecycle",
+    "flow-logic"
+  ]
+}

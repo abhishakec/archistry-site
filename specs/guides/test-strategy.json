@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Test Strategy Template: Levels and Owners",
+  "h1": "Salesforce test strategy example",
+  "description": "A one-page Salesforce test strategy: unit, static analysis, SIT, agent, UAT, performance and regression, with owners, orgs, tools and exit criteria.",
+  "answer": "A Salesforce test strategy sets out which levels of testing a release needs, who runs each one, in which org, with what tools and when it counts as finished. On one page, it stops teams assuming that someone else is covering integration, performance or regression.",
+  "when": [
+    "At the start of a delivery, to agree testing effort and owners before the plan is estimated.",
+    "When a release adds integrations or agents, because unit tests alone will not show how they behave together.",
+    "Before go-live approval, so the decision rests on exit criteria agreed months earlier."
+  ],
+  "include": [
+    [
+      "Scope per level",
+      "Say what each level proves, so two teams do not repeat the same checks."
+    ],
+    [
+      "One accountable owner",
+      "Several people may test. One role should report whether the level passed."
+    ],
+    [
+      "Environment",
+      "Match the org to the need. Load testing belongs in a Full sandbox, not a developer one."
+    ],
+    [
+      "Measurable exit criteria",
+      "Use pass rates, open defect severity or response times that somebody can check."
+    ]
+  ],
+  "read": "The Service Cloud Release table groups seven levels by rhythm: on every commit, in every sprint and before release. Unit tests aim for 85% coverage, above the 75% Salesforce requires for production. Agent testing uses Agentforce Testing Center in SIT. Performance runs in Staging with Scale Test, a paid add-on for Full sandboxes.",
+  "mistakes": [
+    [
+      "Treating code coverage as proof of quality",
+      "Coverage shows which lines ran. Add assertions that check results, plus tests for bulk records and for users with limited access."
+    ],
+    [
+      "Running agent tests in production",
+      "Tests can change CRM data and they consume credits. Keep them in a sandbox."
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between a test strategy and a test plan?",
+      "The strategy sets the approach: levels, owners and exit rules. A test plan applies it to one release, with dates, scope and test cases."
+    ]
+  ],
+  "related": [
+    "traceability-matrix",
+    "defect-lifecycle",
+    "environment-strategy"
+  ]
+}

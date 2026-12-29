@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce User Persona Examples for Service Cloud",
+  "h1": "Salesforce persona map",
+  "description": "Four contact centre personas side by side, with quotes, goals, pains, tasks, devices, what Salesforce must do and the release phase for each.",
+  "answer": "A persona map compares the main types of user in one table: what each wants, what gets in the way, how they work and what the system must do for them. It keeps design choices tied to real working conditions.",
+  "when": [
+    "Before page layouts and apps are designed, because a phone user in a van needs different screens from a desk agent.",
+    "When one loud department shapes the backlog, to put the quieter users beside them.",
+    "While planning releases, so you can see who gets value first and who has to wait."
+  ],
+  "include": [
+    [
+      "A real quote",
+      "One sentence in their own voice stays in the team's head longer than a list of attributes."
+    ],
+    [
+      "Numbers and setting",
+      "Note how many people share the role and where they work. Offline use changes the design."
+    ],
+    [
+      "Pains and tasks",
+      "Record what happens today, taken from observation or interviews, before writing any solution."
+    ],
+    [
+      "What Salesforce must do",
+      "End each column with a concrete need that can become user stories."
+    ]
+  ],
+  "read": "Each column is one persona. Service Agent, 120 users, searches more than they help and needs one customer view. Field Technician often works offline, so the mobile app needs sync. The Priority row puts Service Agent and Team Lead in Phase 1, with Field Technician and Residential Customer in Phase 2.",
+  "mistakes": [
+    [
+      "Inventing personas at your desk",
+      "Talk to or shadow users first. Mark anything unconfirmed as an assumption."
+    ],
+    [
+      "Creating one per job title",
+      "Merge roles that share goals and tasks. A handful of distinct columns is easier to design for."
+    ]
+  ],
+  "faq": [
+    [
+      "Persona map or stakeholder map?",
+      "Personas describe people who use the solution and how they work. A stakeholder map sorts people by influence and interest, including many who never log in."
+    ]
+  ],
+  "related": [
+    "customer-journey",
+    "stakeholder-map",
+    "user-story-map"
+  ]
+}

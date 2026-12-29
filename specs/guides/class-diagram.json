@@ -1,0 +1,26 @@
+{
+  "title": "Apex Class Diagram Example: Trigger Framework",
+  "h1": "Apex class diagram",
+  "description": "An Apex class diagram of a trigger handler, service layer, selector, Queueable job and mockable callout interface. Learn the arrows and what to leave out.",
+  "answer": "An Apex class diagram shows the classes and interfaces in a piece of Salesforce code and how they depend on each other. It lets developers review the design, such as where logic sits and what can be mocked in tests, without opening every file.",
+  "when": [
+    "Before writing a new trigger framework, because the team can argue about responsibilities while nothing needs refactoring.",
+    "During code review of a large feature, to check that triggers stay thin and queries stay in one place.",
+    "When handing over a managed codebase, so the next developer knows which class to open first."
+  ],
+  "include": [
+    ["Class type", "Mark triggers, abstract classes, interfaces and tests. Colour and a label make each role obvious."],
+    ["Visibility", "Use plus for public, hash for protected and minus for private. It shows which methods others may call."],
+    ["Arrow meaning", "A hollow triangle means extends when solid and implements when dashed. A dashed open arrow means one class uses another."],
+    ["Interfaces that platform code needs", "Note Queueable and Database.AllowsCallouts on jobs, since they change how and when the code runs."]
+  ],
+  "read": "In Order Trigger Framework, OrderTrigger calls OrderTriggerHandler, which extends the abstract TriggerHandler. The handler uses OrderService and enqueues OrderSyncJob. OrderService holds an IErpGateway, implemented by MuleErpGateway, and reads orders through OrderSelector. The interface lets OrderServiceTest swap in a fake gateway.",
+  "mistakes": [
+    ["Listing every method", "Keep the handful that explain the design. Getters and private helpers bury the structure."],
+    ["Showing a callout straight from the trigger", "Apex triggers cannot make synchronous callouts. Draw the asynchronous job that does the work."]
+  ],
+  "faq": [
+    ["Class diagram or sequence diagram for Apex?", "A class diagram shows what depends on what. A sequence diagram shows the order of calls during one transaction or integration."]
+  ],
+  "related": ["sequence", "data-model", "flow-logic"]
+}

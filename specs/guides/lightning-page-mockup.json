@@ -1,0 +1,26 @@
+{
+  "title": "Lightning Page Mockup: Clickable Service Console",
+  "h1": "Lightning page mockup",
+  "description": "A clickable Service Console mockup with case tabs, path, feed, milestones and Knowledge. Show users the page and get feedback before you configure it.",
+  "answer": "A Lightning page mockup is a realistic picture of a Salesforce page as users will see it, made before anything is configured. A clickable one lets service reps or sellers try tabs, buttons and record switching, so they correct the design while changes are still cheap.",
+  "when": [
+    "In a design review with end users, because people react to a familiar screen far better than to a field list.",
+    "Before a sprint that rebuilds a record page, so developers know which parts are standard and which are custom.",
+    "When pitching a console change to a sponsor, since a working demo needs no sandbox."
+  ],
+  "include": [
+    ["Realistic records", "Use invented but believable subjects, names and priorities. Placeholder text hides layout problems."],
+    ["One story", "Let the viewer open a case, read it, act and see the status change. Extra records dilute the point."],
+    ["Visible feedback", "Give main buttons the confirmation message a user would expect, so clicks feel answered."],
+    ["The whole workspace", "Include the list view, utility bar and sidebar. Reps judge the console, not a single card."]
+  ],
+  "read": "Tier 1 Support: Working a Case opens on case 00012345, Broadband down since this morning. The highlights panel and path show status. Contact details, milestones and assets sit on the left, the feed in the middle and suggested articles on the right. In the HTML version, Escalate Case answers with a confirmation and the case list switches records.",
+  "mistakes": [
+    ["Treating the mockup as the build", "It shows intent, not working Salesforce. Confirm each component exists or is estimated as custom work."],
+    ["Showing only the perfect case", "Add a record with missing data or a different priority, where crowded layouts usually break."]
+  ],
+  "faq": [
+    ["Can I turn a wireframe into a mockup?", "Yes. Archistry uses the same spec for both. Change the type, choose the screen and fill in the values."]
+  ],
+  "related": ["salesforce-wireframe", "state-lifecycle", "user-story-map"]
+}

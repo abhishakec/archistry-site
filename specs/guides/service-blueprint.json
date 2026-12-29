@@ -1,0 +1,51 @@
+{
+  "title": "Service Blueprint Example: Repair Visit in Salesforce",
+  "h1": "Salesforce service blueprint",
+  "description": "An appliance repair service blueprint with front stage, back stage, support processes, Salesforce systems, target times and fail points.",
+  "answer": "A service blueprint lines up each customer action with the visible staff work, the hidden work and the systems that support it. It explains what happens behind the scenes to make a customer experience succeed or fail.",
+  "when": [
+    "When a journey map shows a painful step and you need to find the cause behind it.",
+    "While designing an AI agent's part in a service, to mark where a person takes over.",
+    "Before changing field or contact centre operations, since back office teams see their effect on the customer."
+  ],
+  "include": [
+    [
+      "Three dividing lines",
+      "The lines of interaction, visibility and internal interaction separate customer, front stage, back stage and support."
+    ],
+    [
+      "Handovers",
+      "Use arrows to show where one side passes work on and where both must agree."
+    ],
+    [
+      "Systems per step",
+      "List what each column depends on, so integration needs stand out."
+    ],
+    [
+      "Targets and fail points",
+      "Give each step a time aim and the most likely thing to break."
+    ]
+  ],
+  "read": "Maya's washing machine stops mid-cycle. Agentforce greets her and runs troubleshooting, then a service rep confirms the slot. At Repair, the fail point is Part missing from the van, which traces down to Van stock replenishment, a process she never sees. The last column needs Field Service, Service Cloud and ERP.",
+  "mistakes": [
+    [
+      "Stopping at the line of visibility",
+      "The hidden rows are the reason for drawing it. Invite the people who do that work."
+    ],
+    [
+      "Blueprinting every variation",
+      "Draw one main scenario, such as a warranty repair, and note exceptions as fail points."
+    ]
+  ],
+  "faq": [
+    [
+      "Service blueprint or customer journey map?",
+      "A journey map records the customer's experience and emotions. A blueprint adds what the organisation does underneath each step to produce it."
+    ]
+  ],
+  "related": [
+    "customer-journey",
+    "business-process-detail",
+    "omni-channel-routing"
+  ]
+}

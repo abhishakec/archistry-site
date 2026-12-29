@@ -1,0 +1,51 @@
+{
+  "title": "Customer Journey Map Example for Salesforce Teams",
+  "h1": "Salesforce customer journey map",
+  "description": "A broadband fault journey map with actions, thoughts, feelings, pain points, owners and the Salesforce products that could fix each stage.",
+  "answer": "Follow one person through one scenario, stage by stage, recording what they do, think and feel, and you have a customer journey map. It shows a Salesforce team where the experience breaks from the customer's side, which internal process maps tend to miss.",
+  "when": [
+    "Before designing self-service, to learn why people give up and phone instead.",
+    "When several teams each own part of an experience, because the gaps between their parts become visible.",
+    "While choosing a first use case, since the lowest point shows where a fix would be felt."
+  ],
+  "include": [
+    [
+      "One persona, one scenario",
+      "Name the person, their goal and the trigger. Mixing customer types flattens every feeling into average."
+    ],
+    [
+      "Their words",
+      "Put thoughts as quotes from research or interviews, and say so if they are still assumptions."
+    ],
+    [
+      "A feeling line",
+      "Score each stage from very negative to very positive, so the eye finds the trouble first."
+    ],
+    [
+      "Opportunity and owner",
+      "Place a fix under each pain point and name the team that will take it."
+    ]
+  ],
+  "read": "Priya's internet drops before a client call. Six stages run from Notice the problem to After care. The curve falls to Angry at Diagnose, where she repeats details to a second agent, so one shared case history is the opportunity beneath it. Future systems names what could deliver each fix.",
+  "mistakes": [
+    [
+      "Mapping your own process and calling it a journey",
+      "Start every cell from what the customer experiences. Internal steps they never see belong in a service blueprint."
+    ],
+    [
+      "Combining today with the ambition",
+      "Draw as-is and to-be separately, or readers will think promised features already work."
+    ]
+  ],
+  "faq": [
+    [
+      "How many stages should a journey map have?",
+      "Four to seven works well. Fewer hides where the trouble is, and more becomes a task list."
+    ]
+  ],
+  "related": [
+    "service-blueprint",
+    "persona-map",
+    "prioritization-matrix"
+  ]
+}

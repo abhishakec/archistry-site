@@ -1,0 +1,51 @@
+{
+  "title": "Value vs Effort Prioritization Matrix for Salesforce",
+  "h1": "Salesforce prioritization matrix",
+  "description": "A scored Salesforce backlog on a value against effort grid, sorted into quick wins, strategic bets, fill-ins and items to reconsider.",
+  "answer": "A prioritization matrix places backlog items on two scales, usually business value and delivery effort. The four quadrants that result tell a product owner what to build first, what to plan carefully and what to question.",
+  "when": [
+    "When a backlog is far larger than the first release and the team needs a fair way to cut it.",
+    "In a workshop where every request is called urgent, since a shared grid forces comparison.",
+    "After a fit-gap exercise, to weigh custom work against the value it brings."
+  ],
+  "include": [
+    [
+      "Two clear axes",
+      "State what value means, such as time saved or revenue protected, before anyone scores."
+    ],
+    [
+      "Scores from the right people",
+      "Let the business judge value and the delivery team judge effort."
+    ],
+    [
+      "An action per quadrant",
+      "Write what happens to items there, so the chart ends in a decision."
+    ],
+    [
+      "Small, comparable items",
+      "Score things of a similar size. A whole programme next to a picklist change tells you little."
+    ]
+  ],
+  "read": "Delivery effort runs across and Business value runs up, each scored from 1 to 10. Case auto-routing ranks first with value 9 and effort 1. Agentforce FAQ answers is also value 9 but ranks third, with effort 4. In-house chat tool lands in Reconsider, where the advice is to look for a standard feature.",
+  "mistakes": [
+    [
+      "Ignoring dependencies",
+      "A quick win that needs a later integration is not quick. Check the order before committing."
+    ],
+    [
+      "Treating scores as measurements",
+      "They are agreed judgements. Revisit them when you learn more about effort."
+    ]
+  ],
+  "faq": [
+    [
+      "What goes in the strategic bets quadrant?",
+      "High value, high effort work such as a self-service portal. Split it into phases and fund it deliberately."
+    ]
+  ],
+  "related": [
+    "fit-gap-analysis",
+    "roadmap",
+    "user-story-map"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "System Context Diagram Example for Salesforce",
+  "h1": "Salesforce system context diagram",
+  "description": "A system context diagram of a partner portal on Experience Cloud, showing the people who use it, the clouds it depends on and what passes between them.",
+  "answer": "Where does your solution stop and everyone else's begin? A system context diagram answers that by drawing the solution as one box, surrounded by the people who use it and the systems it depends on, with labelled lines for what passes between them.",
+  "when": [
+    "At the start of a project, to get sponsors and delivery teams to agree where the solution begins and ends.",
+    "When you brief security or architecture reviewers, who first want to know which people and systems touch the data.",
+    "Before estimating, because every line that crosses the boundary is work that someone must build or configure."
+  ],
+  "include": [
+    ["One system in scope", "Draw it as the central block and list its main functions inside. A second central block usually means two diagrams."],
+    ["People by role", "Use roles such as Distributor admin, not names, and add a short line on what each one does."],
+    ["External dependencies", "Show clouds and outside systems even when another team owns them. Your dates depend on theirs."],
+    ["Verbs on the lines", "Write Registers deals or Opens support cases. A bare line tells the reader nothing."]
+  ],
+  "read": "The Partner Portal is the system in scope. Four people from the partner company sit on the left, from sales rep to distributor admin. Sales Cloud, Marketing Cloud, Service Cloud and Data 360 sit on the right. Follow the highlighted line for the main journey: the rep registers a deal and the portal creates an opportunity.",
+  "mistakes": [
+    ["Showing objects, classes or middleware detail", "Leave the inside of the box for a solution or integration architecture. Context stays at the edge."],
+    ["Lines with no direction", "Point each arrow from the one that starts the exchange, so readers know who depends on whom."]
+  ],
+  "faq": [
+    ["How is a system context diagram different from a system landscape?", "A context diagram centres on one solution and its neighbours. A landscape shows the whole estate and its layers, with no single system in focus."]
+  ],
+  "related": ["solution-architecture", "integration-architecture", "system-landscape"]
+}

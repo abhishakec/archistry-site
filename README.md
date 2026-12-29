@@ -31,9 +31,12 @@ It runs on every push to `main`, every 6 hours (to pick up new examples and rele
 | `assets/` | `style.css`, `app.js`, `changelog.js`, agent logos and `share.png` (the picture shown when a link is shared) |
 | `parts/` | The footer, one for all pages |
 | `specs/` | The spec of the "how it works" diagram |
+| `specs/guides/` | The text of the guide page of each diagram type, one JSON file per type. The build stops when a type has none. Set `updated` (yyyy-mm-dd) when you change a guide |
+| `parts/diagram.html` | The template of the guide pages, `/diagrams/<type>/` |
 | `img/previews/` | PNG previews, and `source.json` with a hash of the drawing each one came from |
 | `img/cards/` | Small WebP pictures for the gallery cards, light and dark, with the same kind of `source.json` |
-| `scripts/build.mjs` | Draws every diagram and assembles `_site/`. Stops when the gallery does not match the skill's types |
+| `<32 characters>.txt` | The IndexNow key. It is public by design: it tells Bing and others that the deploy may announce pages |
+| `scripts/build.mjs` | Draws every diagram and assembles `_site/`. Also writes `sitemap.xml`, `llms.txt`, `llms-full.txt` and a Markdown copy of each guide. Stops when the gallery does not match the skill's types |
 | `scripts/previews.mjs` | Draws the PNG previews and the gallery cards (needs Edge, Chrome or Chromium) |
 
 Every diagram on the site uses the header card.

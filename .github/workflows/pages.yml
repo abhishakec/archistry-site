@@ -52,3 +52,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow engines which pages exist. Only after a push: the 6-hour
+  # rebuild rarely changes a page. A failure here never fails the deploy. Google does not use IndexNow.
+  announce:
+    if: github.event_name == 'push'
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Send the sitemap addresses to IndexNow
+        run: |
+          key=52c99a9936be8b34df38c3a01a6ab1c0
+          curl -fsS https://archistry.dev/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | jq -Rn --arg k "$key" '{host: "archistry.dev", key: $k, urlList: [inputs]}' \
+            | curl -fsS -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data @- -w '%{http_code}\n'

@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Cutover Plan Example: Go-Live Weekend",
+  "h1": "Salesforce cutover plan for go-live",
+  "description": "A Salesforce go-live weekend on one timeline: freeze, deploy, data load, reconciliation, smoke test, go or no-go and the last point to roll back.",
+  "answer": "A cutover plan is the step-by-step schedule for switching to the new system. It shows what happens at each hour of go-live, who owns every step, what is paused and where the team can still turn back. It is the script everyone works from.",
+  "when": [
+    "When a go-live includes data migration, because loads, checks and approvals must happen in a strict order.",
+    "Before a rehearsal in a staging sandbox, to time each step and find the ones that run long.",
+    "When support, integration and business teams all have actions, so nobody waits for a message that was never planned."
+  ],
+  "include": [
+    [
+      "Named owner for each step",
+      "Use one lane per team and a person's name in the runbook behind it."
+    ],
+    [
+      "Paused items",
+      "List interfaces, automation and old systems that are off, and when each comes back."
+    ],
+    [
+      "Reconciliation checks",
+      "Say which counts and totals must match, and who signs them off."
+    ],
+    [
+      "Go or no-go and rollback",
+      "Fix the decision time, the decision maker and the steps to undo the release."
+    ]
+  ],
+  "read": "The example runs from Friday 18:00 to Monday 07:00, and columns are uneven time steps. The data team extracts, loads and reconciles. The sponsor decides go or no-go on Sunday at 14:00, the last point to roll back. Only then are interfaces switched on and users let in.",
+  "mistakes": [
+    [
+      "Forgetting to switch things back on",
+      "Give each paused flow, trigger, validation rule and interface its own restart step."
+    ],
+    [
+      "No rehearsal timings",
+      "Guessed durations push the decision past its slot. Practise in a full sandbox and use the measured times."
+    ]
+  ],
+  "faq": [
+    [
+      "Should automation be off during a data load?",
+      "Often for some of it, to avoid unwanted emails and slow loads. The example turns it off for the load user only. Check afterwards for anything that automation would have set."
+    ]
+  ],
+  "related": [
+    "environment-strategy",
+    "project-plan",
+    "risk-matrix"
+  ]
+}

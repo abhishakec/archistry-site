@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Branching Strategy: Releases and Hotfixes",
+  "h1": "Salesforce branching strategy diagram",
+  "description": "See a Salesforce git branching strategy drawn lane by lane: feature, develop, release, main and hotfix, with where each merge deploys and how fixes return.",
+  "answer": "A branching strategy diagram shows which git branches a Salesforce team keeps and how changes merge between them. It settles where work starts, which branch deploys to which org and how an urgent production fix gets back into current work without being lost.",
+  "when": [
+    "When a second release starts before the first has gone live, because the team must agree which branch each change belongs to.",
+    "Before you build a pipeline, because it needs to know which merge deploys to which org.",
+    "After a fix disappeared from production in a later release, to find the missing back-merge."
+  ],
+  "include": [
+    [
+      "One lane per branch",
+      "Order the lanes the same way every time, so readers can follow a change up and down the page."
+    ],
+    [
+      "Deployment target",
+      "Write the org under each merge or branch, such as SIT, UAT or production."
+    ],
+    [
+      "Merge rule",
+      "Say which merges need a pull request and who approves them."
+    ],
+    [
+      "Release tags",
+      "Tag what reaches production. A hotfix then starts from a known version."
+    ]
+  ],
+  "read": "Follow the example from Sprint start on develop. Work moves to feature/US-101 and returns by pull request, which deploys to SIT. The release/2027.03 branch goes to UAT, then main is tagged v2027.03. The hotfix/INC-77 branch leads to v2027.03.1. The back-merge brings that fix and the UAT fixes into develop.",
+  "mistakes": [
+    [
+      "Treating the back-merge as optional",
+      "A dashed line is easy to skip in real life. Make it a required step, or the next release can overwrite the fix."
+    ],
+    [
+      "Long-lived feature branches",
+      "Metadata files such as profiles and layouts conflict badly after weeks apart. Merge small pieces often."
+    ]
+  ],
+  "faq": [
+    [
+      "Is a branching strategy the same as an environment strategy?",
+      "No. Branches hold versions of your source. Environments are the orgs that run it. Draw both, and label each branch with its target org so the two agree."
+    ]
+  ],
+  "related": [
+    "devops-pipeline",
+    "environment-strategy",
+    "cutover-plan"
+  ]
+}

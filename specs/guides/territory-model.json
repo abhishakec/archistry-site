@@ -1,0 +1,27 @@
+{
+  "title": "Salesforce Territory Model Example and Diagram",
+  "h1": "Salesforce territory model diagram",
+  "description": "A Sales Territories hierarchy example with regions, segments, assignment rules, account counts and forecast owners. Check it before you activate it.",
+  "answer": "A Salesforce territory model diagram shows the territory hierarchy in Sales Territories, still widely searched as Enterprise Territory Management. Each box states which accounts belong there and who owns the number, so sales operations can spot gaps and overlaps before the model changes anyone's access or forecast.",
+  "when": [
+    "Before annual planning closes, because moving a boundary on paper costs far less than reassigning accounts later.",
+    "When sales leaders dispute coverage, since rules and account counts make uneven patches visible.",
+    "Ahead of activating a new model, so admins and managers review the same tree first."
+  ],
+  "include": [
+    ["The rule in each box", "Write the test in words, such as Country is GB or IE. A territory name alone does not say which accounts join."],
+    ["Account counts", "Numbers from a preview run show whether two sellers carry comparable patches."],
+    ["Forecast owner", "Name the role that forecasts each region, so roll-up is agreed before quarter end."],
+    ["Phase and state", "Badge the territories that start later and note whether the model is in planning or active."]
+  ],
+  "read": "FY27 Global Sales splits into EMEA, Americas, APAC and Named Accounts. EMEA divides by country into UK and Ireland or DACH, then into Enterprise and Mid-Market at 1,000 employees. APAC is badged Phase 2. Global 100 has no rule because accounts are added by hand.",
+  "mistakes": [
+    ["Leaving accounts with no home", "US East and US West in the example list only six states. Decide where the other states go, or those accounts match no geographic rule."],
+    ["Copying the role hierarchy", "Territories describe which accounts a team covers. Roles describe who inherits records. Draw each for its own purpose."]
+  ],
+  "faq": [
+    ["Can an account belong to more than one territory?", "Yes. An account can match rules in several territories, for example a geographic one and a named account one, so decide which overlaps you intend."],
+    ["How many territory models can be active?", "One. You can keep other models in planning or archived state."]
+  ],
+  "related": ["role-hierarchy", "sharing-model", "org-chart"]
+}

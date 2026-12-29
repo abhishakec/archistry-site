@@ -1,0 +1,26 @@
+{
+  "title": "Agentforce Instruction Diagram for One Subagent",
+  "h1": "Agentforce agent instruction diagram",
+  "description": "Design one Agentforce subagent step by step: instructions, actions, prompt templates, guardrails and handoff, shown with an Order Status example.",
+  "answer": "An agent instruction diagram shows what happens inside one Agentforce subagent, formerly called a topic. It separates the steps where the model reasons from fixed actions and prompt templates, and lists the guardrails, so the team can review behaviour before and after building it.",
+  "when": [
+    "Before writing instructions in Agentforce Builder, because gaps and contradictions show up faster in a picture.",
+    "When testers need expected behaviour, since each condition on a line becomes a test case.",
+    "After a conversation goes wrong in testing, to find which step or rule allowed it."
+  ],
+  "include": [
+    ["Classification and scope", "State when the subagent applies and what it must not handle, such as refunds."],
+    ["Step type", "Mark reasoning, deterministic action, prompt template and human handoff. Anything that must be exact belongs in an action."],
+    ["Checkable conditions", "Write Identity verified or Order found on the lines, not vague phrases like if needed."],
+    ["Short guardrails", "Keep a few Always and Never rules. Business logic belongs in the steps."]
+  ],
+  "read": "Order Status asks for an order number, verifies the customer with Flow Verify_Customer, then calls OrderStatusService. A prompt template summarises the result. A delayed order leads to an offer to rebook through the carrier API. Two failed verifications transfer the conversation to the Tier 2 queue.",
+  "mistakes": [
+    ["Relying on wording for a security check", "Gate protected actions with filters or Agent Script conditions, so identity is checked by logic and not by the model's goodwill."],
+    ["Drawing it like a rigid flowchart", "The model still chooses how to converse. Fix only the points that must never vary."]
+  ],
+  "faq": [
+    ["Is a subagent the same as a topic?", "Yes. Salesforce renamed agent topics to subagents in April 2026, with no change in how they work."]
+  ],
+  "related": ["agent-interaction-map", "flow-logic", "sequence"]
+}

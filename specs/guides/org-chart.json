@@ -1,0 +1,55 @@
+{
+  "title": "Salesforce Project Team Structure: Org Chart Example",
+  "h1": "Salesforce project org chart",
+  "description": "An example team structure for a Salesforce rollout, with client and implementation partner roles side by side and the pairs who work together.",
+  "answer": "Who reports to whom in a Salesforce delivery team? A project org chart answers that for both the client and the implementation partner, so people know who decides, who to escalate to and which person on the other side is their counterpart.",
+  "when": [
+    "At mobilisation, so named people fill each role before the first sprint and empty seats are obvious.",
+    "In a proposal, to show the client how much time their own staff must give.",
+    "When decisions stall, because the chart shows where an issue should go next."
+  ],
+  "include": [
+    [
+      "Both organisations",
+      "Draw client and partner as two groups. The client roles are part of the delivery, not an audience."
+    ],
+    [
+      "Roles before names",
+      "Label the box with the role and use the second line for what that person owns."
+    ],
+    [
+      "Counterparts",
+      "Link sponsor to engagement director and the two project managers, using a different line from reporting."
+    ],
+    [
+      "Life after go-live",
+      "Include whoever will run the org, here the Salesforce Admin."
+    ]
+  ],
+  "read": "The Client team is on the left under the Executive Sponsor, and the Implementation partner on the right under the Engagement Director. Solid lines mean reporting. The dashed Steering committee and Daily delivery links are working pairs. The Solution Architect leads four roles, including a Data Architect.",
+  "mistakes": [
+    [
+      "Leaving out the Product Owner",
+      "Name one person who sets priorities and signs off. A committee in that box slows every story."
+    ],
+    [
+      "Cramming in every team member",
+      "Group people who do the same job, such as Consultants and Developers, to keep the page readable."
+    ]
+  ],
+  "faq": [
+    [
+      "Is this the same as the Salesforce role hierarchy?",
+      "No. This chart shows how a project is organised. The role hierarchy in Setup controls how record access rolls up between users."
+    ],
+    [
+      "Org chart or RACI?",
+      "Use this for reporting lines, and a RACI to show who does and approves each activity."
+    ]
+  ],
+  "related": [
+    "raci",
+    "stakeholder-map",
+    "role-hierarchy"
+  ]
+}

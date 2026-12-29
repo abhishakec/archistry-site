@@ -250,7 +250,7 @@
       view.href = $('#d-open').href = $('#d-live').href = 'examples/' + t.name + '.html';
       view.setAttribute('aria-label', 'Open the ' + label(t.name) + ' example (opens in a new tab)');
       $('#d-file').textContent = t.name + '.html'; $('#d-name').textContent = label(t.name); $('#d-q').textContent = t.question; $('#d-ask').textContent = t.ask;
-      $('#d-drawio').href = 'examples/' + t.name + '.drawio';
+      $('#d-drawio').href = 'examples/' + t.name + '.drawio'; $('#d-guide').href = 'diagrams/' + t.name + '/';
       var tag = $('#d-stage'); tag.textContent = tag.dataset.s = $('#d-frame').dataset.s = t.stage;
     }
     function pickStage(b) { q.value = ''; st.stage = b.dataset.s; st.name = ''; render(); typesEl.scrollTop = typesEl.scrollLeft = 0; }

@@ -1,0 +1,26 @@
+{
+  "title": "Stakeholder Map Example for Salesforce Projects",
+  "h1": "Salesforce stakeholder map example",
+  "description": "A power and interest grid for a Service Cloud programme, with ten stakeholders, their stance today and who keeps each contact. See how to build yours.",
+  "answer": "Some people must shape a project, some only need updates and a few could stop the go-live. A stakeholder map tells them apart by placing each on a grid of influence against interest, so your Salesforce team can decide how to engage every group.",
+  "when": [
+    "Before discovery workshops, so the people with real decision power get an invitation and not a summary afterwards.",
+    "When a new project lead takes over, because the grid records relationships that rarely appear in a project plan.",
+    "Before a change to how people work, such as agent monitoring, since groups like a works council may need early agreement."
+  ],
+  "include": [
+    ["Two clear axes", "Influence over the outcome goes up, interest in the programme goes across. Keep both definitions written on the page."],
+    ["An engagement action per box", "Say what you will do and how often, such as a weekly design session or a demo every sprint."],
+    ["Stance today", "Mark each person Champion, Supporter, Neutral, Concerned or Critical. Position shows power, stance shows the work ahead."],
+    ["A contact owner", "Name the one team member who keeps each relationship, or nobody will."]
+  ],
+  "read": "Start top right, where the Chief Customer Officer and Head of Service sit as champions under Manage closely. Then look at stance. The Works Council is Critical and high on influence but lower on interest, so it needs attention before design choices are fixed. Contact Centre Agents care a lot, yet are Concerned and have little formal power.",
+  "mistakes": [
+    ["Mapping job titles only from the org chart", "Add people who hold a veto without holding a budget, such as the Security Officer."],
+    ["Sharing honest stance labels too widely", "Words like Critical can damage trust. Keep that version within the core project team."]
+  ],
+  "faq": [
+    ["What is the difference between a stakeholder map and a RACI?", "A stakeholder map is about influence, interest and how you engage people. A RACI assigns who does, approves, advises on and hears about each activity."]
+  ],
+  "related": ["raci", "persona-map", "workshop-plan"]
+}

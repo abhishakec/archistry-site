@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Capability Map Example: Lead to Cash",
+  "h1": "Salesforce business capability map",
+  "description": "A lead to cash capability map with 25 capabilities marked live, in scope, planned or gap, each tied to the Salesforce or ERP system that delivers it.",
+  "answer": "Use a capability map to list what a business needs to be able to do, grouped by area, with a status and a delivering system for each item. Capabilities change less often than processes or org structures, so they give a steady base for scoping a Salesforce programme.",
+  "when": [
+    "During scoping, so stakeholders choose capabilities for the first release instead of listing features.",
+    "In a licence or platform review, to see where two systems cover the same job and one could go.",
+    "When building a multi-year plan, because gaps and planned items show what still needs funding."
+  ],
+  "include": [
+    [
+      "Names of abilities",
+      "Write Credit management, not Run credit check in SAP. Tools and steps change faster than the ability."
+    ],
+    [
+      "Sub-capabilities",
+      "Add one to three short items per card, and name each only once across the whole map."
+    ],
+    [
+      "A status on every card",
+      "Live, in scope, planned and gap are enough to start a funding conversation."
+    ],
+    [
+      "Delivering systems",
+      "Show which product supports each card. Data Cloud, also called Data 360, appears here under customer segmentation."
+    ]
+  ],
+  "read": "The five rows run from Marketing to Invoice and collect. Border colour gives the status: 11 capabilities are live, 7 in scope, 5 planned and 2 are gaps. Those gaps are Contract management and Subscription billing. The icons at the foot of a card name its systems, so Price management shows Revenue Cloud with SAP S/4HANA.",
+  "mistakes": [
+    [
+      "Calling a capability live because a licence exists",
+      "Mark it live only when people use it. Owning a product is not the same as having the ability."
+    ],
+    [
+      "Turning the map into a process",
+      "Leave out arrows. The order of cards helps reading but does not say one thing triggers the next."
+    ]
+  ],
+  "faq": [
+    [
+      "Capability map or process hierarchy?",
+      "A capability map says what the business can do and which system supports it. A process hierarchy breaks down the work people carry out, level by level."
+    ]
+  ],
+  "related": [
+    "process-hierarchy",
+    "prioritization-matrix",
+    "current-future-state"
+  ]
+}

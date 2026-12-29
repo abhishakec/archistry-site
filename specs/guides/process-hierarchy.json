@@ -1,0 +1,51 @@
+{
+  "title": "Process Hierarchy Example: L0, L1 and L2 Processes",
+  "h1": "Process hierarchy: L0 to L2",
+  "description": "A customer service process hierarchy from value chain to sub-processes, with owners and release scope marked for a Salesforce programme.",
+  "answer": "Before anyone draws process steps, a process hierarchy breaks a value chain (L0) into processes (L1) and sub-processes (L2). A Salesforce programme then has one numbered vocabulary for scope, ownership and workshop planning. It shows which detailed process maps are worth drawing.",
+  "when": [
+    "When agreeing release scope, because ticking sub-processes is more precise than saying service is in.",
+    "Before booking workshops, so each L1 process has its own session, owner and list of people to invite.",
+    "When several projects use the same words differently and need one shared list."
+  ],
+  "include": [
+    [
+      "Verb-first names",
+      "Write Resolve Faults, not Faults. A process is something people do."
+    ],
+    [
+      "An owner for each L1",
+      "Put the accountable role on the card, so questions have somewhere to go."
+    ],
+    [
+      "Scope at L2",
+      "Colour and badge the lowest level, since one process can be split across releases."
+    ],
+    [
+      "Excluded work",
+      "Keep out-of-scope branches visible. Readers then know you considered them."
+    ]
+  ],
+  "read": "Serve the Customer is the L0. Five L1 processes sit below it, each with an owner. Resolve Faults is in release 1, yet Book field visit and Dispatch technician are marked Release 2. Manage Complaints moves wholly to Release 2, and Bill and Collect is out of scope.",
+  "mistakes": [
+    [
+      "Mixing levels",
+      "A form field beside a whole process confuses scope. Stop at L2 and draw steps in a swimlane."
+    ],
+    [
+      "Copying the organisation chart",
+      "Group by the outcome for the customer. Teams change and several may share one process."
+    ]
+  ],
+  "faq": [
+    [
+      "What do L0, L1 and L2 mean?",
+      "L0 is the whole value chain, L1 the major processes inside it and L2 the sub-processes within each. Organisations vary in naming, so print a key."
+    ]
+  ],
+  "related": [
+    "business-process-detail",
+    "capability-map",
+    "value-stream-map"
+  ]
+}

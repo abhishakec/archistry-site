@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Risk Matrix Example: 5x5 Project Heat Map",
+  "h1": "Salesforce project risk matrix",
+  "description": "A 5x5 risk heat map for a Salesforce go-live, with likelihood, impact, scores, owners and responses, and how to spot a severe risk with a low score.",
+  "answer": "A risk matrix plots each project risk by how likely it is and how much damage it would do. The two ratings multiply into a score, which helps a steering group spend its time on the few risks that need action now rather than reading a long list.",
+  "when": [
+    "At mobilisation, to collect risks from every workstream and agree a shared scale.",
+    "Before go-live approval, because the sponsor needs to see which serious risks remain and who holds them.",
+    "When the risk log has grown long and meetings no longer get past the first page."
+  ],
+  "include": [
+    [
+      "Scale definitions",
+      "Say what Likely or Major means, for example in days of delay or users affected."
+    ],
+    [
+      "Cause and effect",
+      "Write what triggers the risk, not a vague topic such as data."
+    ],
+    [
+      "Response and action",
+      "Choose avoid, mitigate, transfer or accept, then name the next concrete step."
+    ],
+    [
+      "One owner",
+      "Give each risk a single role who reports on it."
+    ]
+  ],
+  "read": "Seven risks sit on the grid, with a register beside it. Poor migrated data, R1, scores 16 and is extreme. ERP API rate limits and UAT availability both score 12. Wrong agent answers scores 10. Late sandbox refresh scores 2 and is the only one accepted.",
+  "mistakes": [
+    [
+      "Trusting the score alone",
+      "A rare but severe event scores only 5. Review everything in the top impact row, whatever its colour."
+    ],
+    [
+      "Recording issues as risks",
+      "A risk may happen. Something that has already happened is an issue and needs an action plan today."
+    ]
+  ],
+  "faq": [
+    [
+      "How does a risk matrix differ from a RAID log?",
+      "A RAID log records risks, assumptions, issues and dependencies. The matrix is a picture of the risk part, ranked by likelihood and impact."
+    ]
+  ],
+  "related": [
+    "cutover-plan",
+    "roadmap",
+    "prioritization-matrix"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Requirements Traceability Matrix for Salesforce (RTM)",
+  "h1": "Salesforce requirements traceability matrix",
+  "description": "An RTM example for Salesforce: each requirement linked to user stories, test cases and SIT, UAT and regression results, with the gaps shown clearly.",
+  "answer": "Is every requirement built and tested? A requirements traceability matrix (RTM) answers by linking each requirement to its user stories, test cases and current results. Gaps become visible: a need with no story, a story with no test, or a failure still open before go-live.",
+  "when": [
+    "Before UAT, to confirm that business testers have a test for everything they asked for.",
+    "When a requirement changes late, so you can find the stories and test cases that must change with it.",
+    "At the go or no-go meeting, because it shows what is still failing, blocked or untested."
+  ],
+  "include": [
+    [
+      "Stable requirement ID",
+      "Keep the same ID in documents, stories and tests, even if the wording changes."
+    ],
+    [
+      "Links both ways",
+      "Every requirement needs a test, and every test should trace back to a requirement."
+    ],
+    [
+      "Status per test level",
+      "A pass in SIT says nothing about UAT, so give each its own column."
+    ],
+    [
+      "Honest gaps",
+      "Write Missing or Not run. A blank cell is too easy to read as fine."
+    ]
+  ],
+  "read": "The example groups seven requirements under Case management, Self-service and Reporting. Skills-based routing and Case tracking in portal pass SIT, UAT and regression. Duplicate case merge fails SIT and is blocked in UAT. Volume forecast, REQ-021, has no user story and no test case.",
+  "mistakes": [
+    [
+      "Filling it in at the end",
+      "Gaps found in the last week cannot be fixed. Add the links as each story is refined."
+    ],
+    [
+      "Tracing tasks instead of needs",
+      "A requirement states what the business needs. Configuration tasks belong in your backlog tool."
+    ]
+  ],
+  "faq": [
+    [
+      "How is it different from a test strategy?",
+      "The strategy describes how you test. The matrix records what has been tested against each requirement, and what the result was."
+    ]
+  ],
+  "related": [
+    "test-strategy",
+    "user-story-map",
+    "fit-gap-analysis"
+  ]
+}

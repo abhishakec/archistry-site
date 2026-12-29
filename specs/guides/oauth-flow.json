@@ -1,0 +1,28 @@
+{
+  "title": "Salesforce OAuth 2.0 Web Server Flow Diagram Example",
+  "h1": "Salesforce OAuth flow diagram with PKCE",
+  "description": "Step-by-step Salesforce OAuth web server flow with PKCE: authorise request, login and consent, code exchange, tokens, API call and the error branch.",
+  "answer": "Who redirects whom, what does each request carry and when are tokens issued? A Salesforce OAuth flow diagram answers those questions step by step. The web server flow with PKCE suits a web app that signs users in and keeps a secret on its server.",
+  "when": [
+    "Before configuring an external client app, to agree the flow, callback URL and scopes.",
+    "During a security review, where reviewers want to see where codes, secrets and tokens travel.",
+    "When a login fails, because the numbered steps narrow down which request broke."
+  ],
+  "include": [
+    ["Real actors", "Separate the user's browser, the client app, the authorisation server and the REST API."],
+    ["Request details", "Name endpoints and parameters such as code_challenge and redirect_uri, never real secret values."],
+    ["The PKCE pair", "Show where code_verifier is created, and that only its challenge goes in the first request."],
+    ["Failure branch", "Draw what happens when the token request is rejected, not only the success."],
+    ["Token handling", "Note where the refresh token is stored and how it is renewed."]
+  ],
+  "read": "The Client App creates a code verifier and challenge, then redirects the browser to /services/oauth2/authorize. After login and consent, Salesforce returns a code to the callback. The app posts the code and verifier to the token endpoint. An alt block shows either tokens or invalid_grant, followed by a REST call for an Account.",
+  "mistakes": [
+    ["Sending the code verifier with the first request", "That defeats PKCE. The first request carries the challenge and the verifier follows only at token exchange."],
+    ["Drawing the password flow as a shortcut", "Salesforce recommends blocking the username-password flow. Pick a supported flow for the scenario."]
+  ],
+  "faq": [
+    ["Which OAuth flow should a server-to-server integration use?", "With no user present, look at the JWT bearer flow or the client credentials flow. The web server flow expects a person to log in."],
+    ["How long does the authorisation code last?", "Salesforce documentation says it expires after 15 minutes."]
+  ],
+  "related": ["sequence", "integration-architecture", "permission-matrix"]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Salesforce CI/CD Pipeline Diagram: Gates and Checks",
+  "h1": "Salesforce CI/CD pipeline diagram",
+  "description": "A worked Salesforce DevOps pipeline from user story to production, with static analysis, validation, peer review, UAT sign-off and the paths back.",
+  "answer": "What happens between a commit and production? A Salesforce CI/CD pipeline diagram answers that: each automated step, each human approval and where a failed change goes next. Teams use it to agree on quality gates before anyone writes the pipeline configuration.",
+  "when": [
+    "When you move from change sets to source control, so developers can see what now happens automatically after a pull request.",
+    "Before an audit or a change board review, because it shows who approves a release and on what evidence.",
+    "When deployments keep failing late, to decide which check should move earlier."
+  ],
+  "include": [
+    [
+      "Trigger for each step",
+      "Name the event that starts it, such as a pull request or a merge to develop."
+    ],
+    [
+      "Automated and human gates",
+      "Draw them differently. People need to know where the pipeline waits for them."
+    ],
+    [
+      "Rejection paths",
+      "Show where a change returns after a failed review or sign-off."
+    ],
+    [
+      "Target org",
+      "Say which org each validation or deployment runs against."
+    ],
+    [
+      "Production method",
+      "Validate first, then quick deploy, so the release window stays short."
+    ]
+  ],
+  "read": "A story starts in the Developer lane and reaches a pull request. GitHub Actions runs Code Analyzer with PMD, then validates in a scratch org with Apex tests. Peer review and UAT sign-off are diamonds in the Approvals lane. Both send rejected work back to Build in dev sandbox.",
+  "mistakes": [
+    [
+      "Assuming any validation allows a quick deploy",
+      "It must be a validation against the production org, with Apex tests passed, within the last 10 days. A scratch org check does not count."
+    ],
+    [
+      "Drawing only the successful run",
+      "Without the red return paths, nobody knows who picks up a failed change or where it restarts."
+    ]
+  ],
+  "faq": [
+    [
+      "Do I have to use GitHub Actions?",
+      "No. The example labels its CI lane that way, but the same shape works with any CI tool that can run Salesforce CLI commands. Rename the lane to yours."
+    ]
+  ],
+  "related": [
+    "branching-strategy",
+    "environment-strategy",
+    "test-strategy"
+  ]
+}

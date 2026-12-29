@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Omni-Channel Routing Diagram Example",
+  "h1": "Salesforce Omni-Channel routing diagram",
+  "description": "Map chat, WhatsApp, email and phone through an Omni-Channel flow to queues, skills and agents, with overflow. A worked Service Cloud routing example.",
+  "answer": "An Omni-Channel routing diagram shows how each piece of work travels from a channel, through routing logic and queues, to a service rep who can handle it. It exposes capacity limits, skill gaps and what happens when nobody is free, before customers find out for you.",
+  "when": [
+    "Before configuring queues and routing configurations, because their number and rules are hard to see in Setup.",
+    "When you add a channel such as WhatsApp, to decide whether it joins an existing queue or needs its own.",
+    "After complaints about long waits, since the overflow path is often missing or untested."
+  ],
+  "include": [
+    ["Routing model", "State Least Active or Most Available for each queue. They choose a rep by used or spare capacity."],
+    ["Capacity", "Show how much of one kind of work a rep can hold, so planners can size the team."],
+    ["Skills on the lines", "Label the path into each group with the skill required, such as Billing or Premier."],
+    ["Overflow and fallback", "Draw where work goes when the wait is long, and what the customer is offered there."]
+  ],
+  "read": "In the Service Cloud example, web chat, WhatsApp, Email-to-Case and Phone meet one Omni-Channel Flow. It checks availability and expected wait, then picks the messaging, case or voice queue. Billing and Premier skills steer work to specialists. A long wait goes to an overflow queue and backup agents.",
+  "mistakes": [
+    ["Drawing only the happy path", "Show the out of hours and nobody available routes. Without them the design is half finished."],
+    ["A queue for every combination", "Use skills for expertise and keep queues for work types. Queue lists multiply quickly otherwise."]
+  ],
+  "faq": [
+    ["Can a flow check availability before routing?", "Yes. The Check Availability for Routing action in an Omni-Channel flow can return online reps, queued work and estimated wait time."]
+  ],
+  "related": ["business-process-detail", "state-lifecycle", "agent-interaction-map"]
+}

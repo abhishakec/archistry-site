@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce System Landscape Diagram for Agentforce",
+  "h1": "Salesforce system landscape diagram",
+  "description": "See an agentic enterprise landscape in layers: Slack, Agentforce, Customer 360, Data Cloud and the trust layer, with places for other vendors' tools.",
+  "answer": "A Salesforce system landscape diagram shows the whole estate at a glance, arranged in layers for where people work, where agents act, where business runs and what data everyone shares. Leaders use it to agree direction and to see where other vendors' tools plug in.",
+  "when": [
+    "In an executive or strategy session, because one layered page starts a better conversation than a product list.",
+    "When planning an AI roadmap, to show that agents rest on applications, data and trust controls.",
+    "Before a platform consolidation, so each existing tool has a visible place to stay, move or retire."
+  ],
+  "include": [
+    ["Layers with a purpose", "Give each band a short job description, such as where agents act. Product names alone age quickly."],
+    ["Other vendors", "Keep a side panel for tools you already own, such as SAP, Workday or Snowflake. It keeps the picture honest."],
+    ["One card size", "Equal cards stop one product looking more important because its box is bigger."],
+    ["Trust and models", "Show what protects AI calls and which models sit behind it. Security reviewers look for this first."]
+  ],
+  "read": "The Agentic Enterprise Architecture example has Slack as the system of engagement, Agentforce as agency, Customer 360 apps as work and Data 360, the new name for Data Cloud, as context. The panel on the right of each band lists alternatives. The Einstein Trust Layer and a row of models close the page.",
+  "mistakes": [
+    ["Drawing every connection", "A landscape shows what exists and where it sits. Put interfaces in an integration or solution diagram."],
+    ["Showing the vendor picture as your own", "Remove the products you do not license or plan to buy, or mark them clearly, before the page goes to a steering group."]
+  ],
+  "faq": [
+    ["How is a system landscape different from a solution architecture?", "A landscape covers the whole enterprise by layer. A solution architecture covers one project and draws the flows between its parts."]
+  ],
+  "related": ["capability-map", "solution-architecture", "current-future-state"]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce ERD Example: Data Model Diagram for draw.io",
+  "h1": "Salesforce data model diagram (ERD)",
+  "description": "A Salesforce ERD example with objects, key fields, lookups and master-detail relationships. See how to read it, what to include, and edit it free in draw.io.",
+  "answer": "A Salesforce data model diagram, or ERD, shows the objects in a solution, the fields that matter and how the objects relate. It tells a reader which relationships are lookups and which are master-detail, because that choice decides deletion, sharing and roll-up summaries.",
+  "when": [
+    "Before you create custom objects, to agree on relationships while they are still cheap to change.",
+    "When a new developer or admin joins and needs to understand an org they did not build.",
+    "Before an integration or migration, to see which parent records must load first."
+  ],
+  "include": [
+    ["Object label and API name", "Use Promotion__c next to Promotion, so developers and business users mean the same thing."],
+    ["Relationship type", "A crow's foot marks the many side. A diamond marks the parent of a master-detail relationship."],
+    ["Key fields only", "Show external IDs, record types and the fields the design depends on. A page with every field is a data dictionary."],
+    ["Standard or custom", "Colour the two apart. It shows at a glance how far the design moves away from the standard model."]
+  ],
+  "read": "The example adds promotions to the Sales Cloud model. Start at the custom Promotion object, then follow each line to the standard object it attaches to. The end of the line tells you how many records can sit on that side.",
+  "mistakes": [
+    ["Drawing every object in the org", "Pick one business area for each diagram. About 15 objects is a comfortable limit for one page."],
+    ["Leaving the relationship type out", "A plain line hides the decision that matters most. Master-detail children inherit sharing and are deleted with the parent."]
+  ],
+  "faq": [
+    ["Can I build the ERD from my org's metadata?", "Yes. If your project has the object files in an SFDX folder, Archistry reads them and drafts the ERD. You choose which objects to keep."]
+  ],
+  "related": ["data-cloud-mapping", "sharing-model", "class-diagram"]
+}

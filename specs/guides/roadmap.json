@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Roadmap Example: Releases and Workstreams",
+  "h1": "Salesforce implementation roadmap",
+  "description": "A two-release Salesforce roadmap across Sales Cloud, Service Cloud, Data Cloud, Agentforce and change, showing dates, status and what depends on what.",
+  "answer": "Use a Salesforce roadmap to show what will be delivered when, across releases and workstreams. It gives sponsors and teams one view of go-live dates, the order of the work and which outcomes depend on others, without the detail of a task plan.",
+  "when": [
+    "When funding a programme, to show what the business receives in each release and when.",
+    "Where several clouds are delivered together, so teams can spot test and training periods that collide.",
+    "After a priority changes, to redraw the sequence and agree what moves to a later release."
+  ],
+  "include": [
+    [
+      "Outcome per workstream",
+      "Under each lane name, say what improves, such as faster case resolution."
+    ],
+    [
+      "Release dates",
+      "Mark each go-live across the whole page, so every lane works back from it."
+    ],
+    [
+      "Dependencies",
+      "Name what must finish first, especially shared data and identity work."
+    ],
+    [
+      "Change and training",
+      "Give adoption its own lane, or it disappears from the budget."
+    ]
+  ],
+  "read": "Customer 360 Programme has Discover and two releases. Release 1 goes live on 14 May 2027 and Release 2 on 3 September. Service Cloud build is at risk. In the Data 360 (Data Cloud) lane, identity resolution runs past the first go-live, and segments and the service agent build wait for it.",
+  "mistakes": [
+    [
+      "Listing features with no dates or order",
+      "That is a backlog. A roadmap commits to a sequence and shows what each release delivers."
+    ],
+    [
+      "Planning Agentforce before its data",
+      "An agent that needs a unified customer profile cannot be properly tested or released until it is ready. Draw the dependency."
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between a roadmap and a project plan?",
+      "A roadmap shows outcomes over quarters for sponsors. A project plan breaks one release into work packages, sprints and a critical path for the team delivering it."
+    ]
+  ],
+  "related": [
+    "project-plan",
+    "capability-map",
+    "current-future-state"
+  ]
+}

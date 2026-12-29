@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Solution Architecture Diagram: Example",
+  "h1": "Salesforce solution architecture diagram",
+  "description": "A Service Cloud solution architecture example with channels, Agentforce, MuleSoft, SAP and Data Cloud. Learn what to draw and how to label each connection.",
+  "answer": "A Salesforce solution architecture diagram shows which products and components make up one solution and how they work together. It puts channels, Salesforce products, integration and back-office systems on a single page, so sponsors, architects and developers can agree the scope before the build starts.",
+  "when": [
+    "During design sign-off, because stakeholders need to see every product they are paying for and what it does.",
+    "At the start of delivery, so each team knows which box it owns and whom it depends on.",
+    "When a new channel or system is proposed, to show what it touches before anyone estimates it."
+  ],
+  "include": [
+    ["Zones with plain names", "Group cards into channels, platform, integration, back office, identity and data. Readers find their area without tracing lines."],
+    ["What each line carries", "Label links with Calls, Orders or Payments. An unlabelled arrow leaves the reader to invent the interface."],
+    ["One main journey", "Colour the path that matters most and keep other traffic quiet, so the story is visible in a few seconds."],
+    ["Identity and reporting", "Show how customers sign in and where reports come from. Both are easy to forget until testing."]
+  ],
+  "read": "In this Service Cloud Implementation, follow the highlighted path from web chat and WhatsApp to Messaging, then Agentforce, Omni-Channel and Service Cloud. Phone and email skip the agent and go straight to Omni-Channel. MuleSoft connects Service Cloud to SAP S/4HANA, billing, shipping and loyalty systems. Data Cloud, shown as Data 360, returns a unified profile.",
+  "mistakes": [
+    ["Mixing in message order", "Numbered arrows turn an architecture into a tangle. Draw a sequence diagram for the step by step exchange."],
+    ["Listing products without a role", "Add two or three words under each card, such as cases and entitlements, so licences map to real work."]
+  ],
+  "faq": [
+    ["Solution architecture or integration architecture?", "The solution view shows every part of one solution. The integration view zooms in on the interfaces, with pattern, protocol and timing for each."]
+  ],
+  "related": ["integration-architecture", "sequence", "system-context"]
+}

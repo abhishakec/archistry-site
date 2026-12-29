@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Fit-Gap Analysis Example for Service Cloud",
+  "h1": "Salesforce fit-gap analysis",
+  "description": "A Service Cloud fit-gap table with priority, fit, approach and effort for each requirement. Learn how to separate configuration, custom work and gaps.",
+  "answer": "Every requirement in a fit-gap analysis gets a verdict: standard, configuration, custom code, partner package or gap. The table shows where the cost and risk of a Salesforce solution sit while the scope can still change.",
+  "when": [
+    "In pre-sales or early design, because estimates depend on how much is standard.",
+    "When a client insists on copying their old system, to show the price of each departure from standard.",
+    "Before a build starts, so every gap has a named decision: accept, work around or drop."
+  ],
+  "include": [
+    [
+      "Requirement IDs",
+      "Number each row so stories, tests and change requests can point back to it."
+    ],
+    [
+      "Priority",
+      "Use Must, Should and Could. A gap on a Could is a very different problem from one on a Must."
+    ],
+    [
+      "The approach",
+      "Name the feature you intend to use, such as entitlements and milestones, so others can challenge it."
+    ],
+    [
+      "Effort and licences",
+      "Add a rough size and flag paid add-ons. Configuration is not always free."
+    ]
+  ],
+  "read": "Nine requirements sit under Case management, Self-service and Reporting. Five are Config, and one each is Fit, Custom, AppExchange and Gap. REQ-013 is the gap: redaction of call recordings does not cover Agentforce voice recordings. REQ-021 is Config, and the example flags Workforce Management as a paid add-on.",
+  "mistakes": [
+    [
+      "Scoring from memory",
+      "Check each feature against current Salesforce documentation and your edition. Releases change what is standard."
+    ],
+    [
+      "Marking everything as configuration",
+      "Say which feature does the job. If you cannot name it, the row is not assessed yet."
+    ]
+  ],
+  "faq": [
+    [
+      "What counts as configuration rather than custom?",
+      "Configuration is set up without code, such as skills-based routing. Custom means code someone must test and maintain, such as Apex."
+    ]
+  ],
+  "related": [
+    "prioritization-matrix",
+    "traceability-matrix",
+    "current-future-state"
+  ]
+}

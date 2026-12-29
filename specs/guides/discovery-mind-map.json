@@ -1,0 +1,51 @@
+{
+  "title": "Discovery Workshop Mind Map for Salesforce Projects",
+  "h1": "Salesforce discovery mind map",
+  "description": "A field service discovery mind map covering context, objectives, stakeholders, current state, pain points, scope, constraints and open questions.",
+  "answer": "Early Salesforce workshops produce scattered notes. A discovery mind map sorts them into a few branches around one programme, giving everyone a single page to correct while memories are fresh and showing which questions still have no answer.",
+  "when": [
+    "At the end of a first workshop, to play notes back and catch misunderstandings before they spread.",
+    "When a new consultant joins mid-discovery and needs the background without reading every set of minutes.",
+    "Before writing a statement of work, so scope, exclusions and constraints are agreed in plain view."
+  ],
+  "include": [
+    [
+      "Fixed branches",
+      "Use context, objectives, stakeholders, current state, pain points, scope, constraints and open questions as your prompts."
+    ],
+    [
+      "Short leaves",
+      "Keep each to a few words, two or three per branch. The detail stays in your notes."
+    ],
+    [
+      "Measurable aims",
+      "Write 85% first-time fix rather than better service, then someone can tell whether it happened."
+    ],
+    [
+      "What is out",
+      "A leaf such as Out: billing and HR prevents a later argument about what was promised."
+    ]
+  ],
+  "read": "Field Service sits at the top, with eight boxed branches below. Objectives sets targets such as 2-hour arrival slots. Compare it with Pain points, where No view of van stock may help explain repeat visits. Constraints and Open questions, such as Offline for how long?, are the agenda for the next session.",
+  "mistakes": [
+    [
+      "Recording solutions as findings",
+      "Write the problem heard, such as late SLA alerts, and design the answer later."
+    ],
+    [
+      "Dropping open questions to look finished",
+      "Keep them visible and give each an owner in your action log."
+    ]
+  ],
+  "faq": [
+    [
+      "How do I run the workshop with it?",
+      "Start with the branch names empty, fill them as people talk, then read the map back before the session ends."
+    ]
+  ],
+  "related": [
+    "stakeholder-map",
+    "workshop-plan",
+    "process-hierarchy"
+  ]
+}

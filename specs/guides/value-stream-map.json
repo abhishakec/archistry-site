@@ -1,0 +1,26 @@
+{
+  "title": "Value Stream Map Example: Salesforce Case Handling",
+  "h1": "Value stream map for Service Cloud cases",
+  "description": "A case value stream with work time, waiting time, rework and the bottleneck, plus the Salesforce change that could improve each of the seven steps.",
+  "answer": "Most of the time a case takes is often spent waiting in a queue between teams. A value stream map exposes this by following one record from request to result and showing, step by step, how long it is worked on and how long it sits.",
+  "when": [
+    "When customers complain about slow answers although agents are busy all day, since the time is probably lost between steps.",
+    "Before you choose features to build, so each one is tied to a delay or a rework problem that you measured.",
+    "When a sponsor wants a target, because today's lead time gives an honest baseline to improve on."
+  ],
+  "include": [
+    ["Work time and wait time", "Record them separately for each step. Added together, they give the lead time."],
+    ["Right first time", "Note the share of records that arrive complete and need no rework."],
+    ["Real sources", "Case History, milestones, Omni-Channel agent work and approval requests can supply elapsed times. Use averages or medians from one period."],
+    ["One change per step", "Name the improvement and a target time, so the future state is testable."]
+  ],
+  "read": "Lead time is 48 h 30 m, of which only 2 h is work. The bottleneck is Fix the issue, where a case waits 24 h for a specialist. Right first time across all steps is 32%, with rework badges on Assign case and Escalate. With all the listed changes, such as Omni-Channel routing and mobile approval, the target lead time is 7 h 50 m.",
+  "mistakes": [
+    ["Mapping every exception path", "Follow the normal route of one case type. Branches belong in a swimlane diagram."],
+    ["Speeding up the work and ignoring the queues", "Saving five minutes of typing changes little when the case sits for a day."]
+  ],
+  "faq": [
+    ["What is the difference between a value stream map and a process map?", "A process map shows steps, roles and decisions. A value stream map adds time and quality, so you can see where the delay is."]
+  ],
+  "related": ["business-process-detail", "service-blueprint", "omni-channel-routing"]
+}

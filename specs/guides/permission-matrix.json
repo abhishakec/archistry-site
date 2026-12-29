@@ -1,0 +1,27 @@
+{
+  "title": "Salesforce Permission Matrix Example by Persona",
+  "h1": "Salesforce permission matrix example",
+  "description": "A CRUD permission matrix for five personas across standard and custom service objects, using permission set groups. See how to read and check it.",
+  "answer": "A Salesforce permission matrix sets out which persona can create, read, edit and delete each object. It turns access into a table that business owners can check, and gives admins a clear specification for permission sets and permission set groups.",
+  "when": [
+    "When you design access for a new app, because a wrong choice is cheaper to fix in a table than in Setup.",
+    "When moving rights from profiles to permission sets, to record the intended result and test against it.",
+    "For an access review, where an owner must confirm that delete rights are still justified."
+  ],
+  "include": [
+    ["Personas as columns", "Name the job, then the permission set or group that delivers it."],
+    ["Objects as rows", "Group standard and custom objects and give API names for the custom ones."],
+    ["Create, read, edit and delete", "Show each separately. A blank should mean a decision, not an omission."],
+    ["Integration users", "Give system accounts their own column, so their rights are reviewed like a person's."],
+    ["Record access notes", "State the organisation-wide default where it changes what a persona can really see."]
+  ],
+  "read": "Service Agents can create, read and edit Contacts and Cases but cannot delete them. Team Leaders can. Only the Knowledge Author manages Knowledge in full. Partner Users can create and read Cases, and have no access to Warranty Claim. The Integration permission set can create and read Integration Log, which only the Team Leader can otherwise open.",
+  "mistakes": [
+    ["Treating object access as record access", "Read on Case does not show every case. Organisation-wide defaults, roles and sharing rules decide which records appear."],
+    ["One column per person", "It goes stale at once. Design by job and assign people to the group."]
+  ],
+  "faq": [
+    ["Permission set or permission set group?", "A permission set grants a specific set of rights. A group bundles several for a job, and a muting permission set can remove rights within that group."]
+  ],
+  "related": ["sharing-model", "role-hierarchy", "persona-map"]
+}

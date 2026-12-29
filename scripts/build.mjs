@@ -54,6 +54,10 @@ const RETIRED = {
   'automation-map': 'flow-logic',
 };
 
+const SITE = 'https://archistry.dev/', REPO = 'https://github.com/abhishakec/archistry';
+// IndexNow (Bing, Yandex and others): the public key file that proves the pings of the deploy workflow come from this site.
+const INDEXNOW = '52c99a9936be8b34df38c3a01a6ab1c0';
+
 const copyDir = (from, to, filter = () => true) => {
   if (!fs.existsSync(from)) return;
   fs.mkdirSync(to, { recursive: true });
@@ -84,7 +88,7 @@ const dir = (d) => { const p = path.join(out, d); fs.mkdirSync(p, { recursive: t
 dir('.');
 copyDir(path.join(here, 'assets'), dir('assets'));
 copyDir(path.join(skill, 'docs', 'brand'), dir('brand'), (n) => /\.(svg|woff)$/.test(n));
-for (const f of ['CNAME', 'favicon.ico', 'robots.txt', 'sitemap.xml']) fs.copyFileSync(path.join(here, f), path.join(out, f));
+for (const f of ['CNAME', 'favicon.ico', 'robots.txt', INDEXNOW + '.txt']) fs.copyFileSync(path.join(here, f), path.join(out, f));
 fs.copyFileSync(path.join(here, 'assets', 'share.png'), path.join(out, 'cover.png')); // the address earlier releases used
 if (arg('--releases')) fs.copyFileSync(arg('--releases'), path.join(out, 'releases.json')); // a saved copy, to build without GitHub
 else execFileSync(process.execPath, [path.join(here, 'scripts', 'fetch-releases.mjs'), path.join(out, 'releases.json')], { stdio: 'inherit' });
@@ -199,7 +203,7 @@ const card = (t) => {
   const open = `href="examples/${t.name}.html" target="_blank" rel="noopener"`;
   return `        <li class="gcard" id="${t.name}" data-s="${t.stage}" data-find="${escAttr([t.name, ...t.aliases, t.ask].join(' '))}">
           <a class="gcard__pic tone" data-s="${t.stage}" ${open} tabindex="-1">${img('')}${img('-dark')}</a>
-          <h3>${t.label}</h3>
+          <h3><a href="diagrams/${t.name}/">${t.label}</a></h3>
           <p class="gcard__q">${escAttr(t.question).replace(/\b(as-is|to-be|end-to-end)\b/g, '<span class="nb">$1</span>')}</p>
           <div class="gcard__act"><a class="link" ${open}>Open the diagram<span class="sr">: ${t.label} (new tab)</span> ${use('arrow')}</a><button class="tool" type="button" data-copy="${escAttr(t.ask)}" title="Copy the prompt for this diagram">${use('copy')}<span>Prompt</span><span class="sr">, copy it for ${t.label}</span></button><a class="tool" href="examples/${t.name}.drawio" download title="Download the draw.io file">${use('down')}draw.io<span class="sr"> file of ${t.label}, download</span></a></div>
         </li>`;
@@ -215,6 +219,122 @@ const gallery = groups.map((g) => `    <section class="gcat" id="${g.id}" aria-l
       <ul class="gcards${g.of.length === 2 || g.of.length === 4 ? ' gcards--two' : ''}">\n${g.of.map(card).join('\n')}\n      </ul>
     </div></section>`).join('\n');
 const galleryStages = [{ s: 'All', id: 'all', of: list }, ...groups].map((g) => `<a class="tab" data-s="${g.s}" href="#${g.id}"><small>${g.of.length}</small>${g.s}</a>`).join('');
+/* structured data and the guides: one page per type from specs/guides/<type>.json, written by hand */
+const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+const org = { '@type': 'Organization', '@id': SITE + '#org', name: 'Archistry', url: SITE, logo: SITE + 'assets/share.png', sameAs: [REPO] };
+const siteLd = json({ '@context': 'https://schema.org', '@graph': [org,
+  { '@type': 'WebSite', '@id': SITE + '#site', name: 'Archistry', url: SITE, publisher: { '@id': SITE + '#org' }, inLanguage: 'en' },
+  { '@type': 'SoftwareApplication', '@id': SITE + '#app', name: 'Archistry', url: SITE, description: `A free skill for AI agents that draws ${types.length} types of Salesforce diagram as editable draw.io files and interactive HTML pages.`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', softwareRequirements: 'Node.js 18 or later', softwareVersion: version, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, image: SITE + 'assets/share.png', downloadUrl: REPO, author: { '@type': 'Person', name: 'Abhishake Chandra', url: 'https://github.com/abhishakec' }, publisher: { '@id': SITE + '#org' } },
+] });
+const DATE = '2026-12-29'; // the day the guides were written; a guide that changes later gets its own "updated"
+const guides = Object.fromEntries(list.map((t) => {
+  const f = path.join(here, 'specs', 'guides', t.name + '.json');
+  if (!fs.existsSync(f)) die(`no guide for "${t.name}": write specs/guides/${t.name}.json (copy the shape of data-model.json)`);
+  const g = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const r of g.related) if (!list.some((x) => x.name === r)) die(`the guide "${t.name}" names "${r}" as related, which is not a type`);
+  return [t.name, { updated: DATE, ...g }];
+}));
+/* a page two folders down: every local address starts from the root of the site */
+const deeper = (html) => html.replace(/\b(href|src|data-src|data-lottie)="(?!https?:|#|\/|mailto:|data:)(?:\.\/)?([^"]*)"/g, '$1="../../$2"').replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.split(/,\s*/).map((x) => '../../' + x).join(', ')}"`);
+const footer = fs.readFileSync(path.join(here, 'parts', 'footer.html'), 'utf8');
+const guidePage = fs.readFileSync(path.join(here, 'parts', 'diagram.html'), 'utf8').replace('{{FOOTER}}', () => footer).replaceAll('{{HOME}}', './').replaceAll('{{TRAILHEAD}}', trailhead).replaceAll('{{TYPES}}', types.length);
+const pngSize = (file) => { const b = fs.readFileSync(file); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
+for (const t of list) {
+  const g = guides[t.name], url = `${SITE}diagrams/${t.name}/`, png = pngSize(path.join(here, 'img', 'previews', t.name + '.png')), alt = `${g.h1}: example drawn with Archistry`;
+  const pairs = (a) => a.map(([k, v]) => `<div><dt>${escAttr(k)}</dt><dd>${escAttr(v)}</dd></div>`).join('');
+  const pic = (x) => `<img class="on-${x ? 'dark' : 'light'}" src="pics/${t.name}${x}.svg" width="${t.w}" height="${t.h}" style="--ar:${(t.w / t.h).toFixed(4)};--w:${t.w}px" alt="${escAttr(alt)}" decoding="async"${x ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
+  const ld = json({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'TechArticle', headline: g.h1, description: g.description, url, mainEntityOfPage: url, inLanguage: 'en', dateModified: g.updated, datePublished: DATE, image: { '@type': 'ImageObject', url: `${SITE}previews/${t.name}.png`, width: png.w, height: png.h }, author: { '@id': SITE + '#org' }, publisher: org, about: t.label },
+    { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE], ['Diagrams', SITE + 'gallery.html'], [t.label, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ] });
+  const v = { ...Object.fromEntries(['title', 'description', 'h1', 'answer', 'read', 'updated'].map((k) => [k, escAttr(g[k])])), name: t.name, label: t.label, stage: t.stage, stageid: t.stage.toLowerCase(), ask: escAttr(t.ask), alt: escAttr(alt), ogw: png.w, ogh: png.h, ld,
+    picture: pic('') + pic('-dark'), when: g.when.map((x) => `<li>${escAttr(x)}</li>`).join(''), include: pairs(g.include), mistakes: pairs(g.mistakes),
+    faq: g.faq.map(([q, a]) => `<h3>${escAttr(q)}</h3><p>${escAttr(a)}</p>`).join(''), related: g.related.map((r) => card(list.find((x) => x.name === r))).join('\n'),
+    updatedtext: new Date(g.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) };
+  const html = deeper(guidePage.replace(/\{\{G (\w+)\}\}/g, (_, k) => v[k] ?? die(`parts/diagram.html asks for "${k}"`)));
+  const left = html.match(/\{\{[^}]*\}\}/); if (left) die(`the guide ${t.name} still holds ${left[0]}`);
+  fs.writeFileSync(path.join(dir(`diagrams/${t.name}`), 'index.html'), html);
+  // the live example is the same subject without words: it points search engines to its guide
+  const file = path.join(ex, t.name + '.html'), page = fs.readFileSync(file, 'utf8');
+  if (!page.includes('</title>')) die(`examples/${t.name}.html has no title`);
+  fs.writeFileSync(file, page.replace('</title>', () => `</title>\n<link rel="canonical" href="${url}">`));
+}
+fs.writeFileSync(path.join(dir('diagrams'), 'index.html'), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Salesforce diagram examples</title><link rel="canonical" href="${SITE}gallery.html"><meta http-equiv="refresh" content="0; url=../gallery.html"></head><body><p><a href="../gallery.html">All ${types.length} diagram types</a></p></body></html>\n`);
+
+/* for AI agents: llms.txt (an index), llms-full.txt (everything) and each guide as Markdown */
+const mdGuide = (t, top = '#') => { const g = guides[t.name], li = (a) => a.map(([k, v]) => `- **${k}**: ${v}`).join('\n'); return `${top} ${g.h1}
+
+${g.answer}
+
+- Type name: \`${t.name}\`${t.aliases.length ? ` (also found as ${t.aliases.join(', ')})` : ''}
+- Project stage: ${t.stage}
+- Page: ${SITE}diagrams/${t.name}/
+- Live example: ${SITE}examples/${t.name}.html
+- draw.io file: ${SITE}examples/${t.name}.drawio
+- Example spec (JSON): ${SITE}examples/${t.name}.json
+
+${top}# When to use it
+
+${g.when.map((x) => '- ' + x).join('\n')}
+
+${top}# What to include
+
+${li(g.include)}
+
+${top}# How to read the example
+
+${g.read}
+
+${top}# Common mistakes
+
+${li(g.mistakes)}
+
+${top}# Questions
+
+${g.faq.map(([q, a]) => `**${q}** ${a}`).join('\n\n')}
+
+${top}# Example prompt
+
+> ${t.ask}
+`; };
+for (const t of list) fs.writeFileSync(path.join(out, 'diagrams', t.name + '.md'), mdGuide(t) + `\nAll diagram types: ${SITE}llms.txt\n`);
+const llmsHead = `# Archistry
+
+> Archistry is a free, MIT-licensed skill that lets an AI agent draw Salesforce diagrams from a plain request. It covers ${types.length} diagram types, from stakeholder maps to cutover plans. Each diagram is an editable draw.io file and an interactive HTML page.
+
+- Current version: ${version}
+- Needs Node.js 18 or later. There is nothing to npm install. PNG and JPG export uses an installed Chrome, Edge or Chromium.
+- Works with agents that read a skill folder or an instructions file and can run Node, such as Claude Code, Codex, Antigravity, Copilot and Cursor.
+- The build runs on the user's machine. The HTML pages make no network requests.
+- The agent writes a short JSON spec. The engine places the boxes, routes the connectors, checks the result and writes the files.
+- An independent community project, not made or endorsed by Salesforce.
+
+Install: \`npx skills add abhishakec/archistry\`
+Update: \`npx skills update\`
+Then ask, for example: "${ASKS['data-model']}"
+`;
+const index = groups.map((g) => `## ${g.s} diagrams\n\n${g.of.map((t) => `- [${t.label}](${SITE}diagrams/${t.name}.md): ${t.question}`).join('\n')}`).join('\n\n');
+fs.writeFileSync(path.join(out, 'llms.txt'), `${llmsHead}
+## Documentation
+
+- [Skill instructions](https://raw.githubusercontent.com/abhishakec/archistry/main/SKILL.md): how an agent picks a type, writes the spec, builds and checks a diagram
+- [README](https://raw.githubusercontent.com/abhishakec/archistry/main/README.md): install, commands and examples
+- [All guides in one file](${SITE}llms-full.txt): every diagram guide as one Markdown file
+
+${index}
+
+## Optional
+
+- [Changelog](${SITE}changelog.html): what changed in each release
+- [Gallery](${SITE}gallery.html): all ${types.length} examples with pictures
+- [Source code](${REPO}): the skill on GitHub
+`);
+fs.writeFileSync(path.join(out, 'llms-full.txt'), `${llmsHead}\n${list.map((t) => mdGuide(t, '##')).join('\n---\n\n')}`);
+
+/* the sitemap: dates only where the site knows them */
+const day = (d) => (d ? `<lastmod>${d}</lastmod>` : '');
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[['', ''], ['gallery.html', ''], ['changelog.html', ''], ...list.map((t) => [`diagrams/${t.name}/`, guides[t.name].updated, t.name])].map(([u, d, n]) => `  <url><loc>${SITE}${u}</loc>${day(d)}${n ? `<image:image><image:loc>${SITE}previews/${n}.png</image:loc></image:image>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+
 for (const f of PAGES) {
   let html = fs.readFileSync(path.join(here, f), 'utf8').replace('{{FOOTER}}', () => fs.readFileSync(path.join(here, 'parts', 'footer.html'), 'utf8')).replaceAll('{{HOME}}', f === 'index.html' ? '' : './'); // one footer for all pages
   html = html.replace(/\{\{PIC ([\w-]+)\|([^}]*)\}\}/g, (_, name, alt) => {
@@ -225,7 +345,7 @@ for (const f of PAGES) {
   }).replace(/\{\{(ASK|STAGE) ([\w-]+)\}\}/g, (_, key, name) => {
     const t = list.find((x) => x.name === name); if (!t) die(`${f} names the type "${name}", which the skill does not have`);
     return escAttr(key === 'ASK' ? t.ask : t.stage);
-  }).replace(/\{\{TILE ([\w-]+)\}\}/g, (_, name) => tile(name)).replace('{{LATEST}}', () => RELEASES.card(latest)).replace('{{RELEASES_SIG}}', RELEASES.sig(releases))
+  }).replace(/\{\{TILE ([\w-]+)\}\}/g, (_, name) => tile(name)).replace('{{SITE_LD}}', () => siteLd).replace('{{LATEST}}', () => RELEASES.card(latest)).replace('{{RELEASES_SIG}}', RELEASES.sig(releases))
     .replace('{{RELEASES}}', () => RELEASES.list(releases) || '<p class="rel__empty"><a href="https://github.com/abhishakec/archistry/releases">Read the releases on GitHub</a>.</p>')
     .replaceAll('{{GALLERY_STAGES}}', galleryStages).replace('{{GALLERY}}', () => gallery).replaceAll('{{TRAILHEAD}}', trailhead).replaceAll('{{HERO_SIZE}}', heroSize).replaceAll('{{TYPES}}', types.length).replaceAll('{{ENGINES}}', engines).replaceAll('{{VERSION}}', version.replace(/\.0$/, ''));
   const left = html.match(/\{\{[^}]*\}\}/);
@@ -234,9 +354,10 @@ for (const f of PAGES) {
 }
 
 /* 6. every local file the pages name must exist */
-for (const f of PAGES) {
+for (const f of [...PAGES, ...list.map((t) => `diagrams/${t.name}/index.html`)]) {
   for (const m of fs.readFileSync(path.join(out, f), 'utf8').matchAll(/\b(?:src|href|data-src|data-static|data-flow)="([^"#?:]+)(?:[#?][^"]*)?"/g)) {
-    const p = m[1] === './' || m[1] === '/' ? 'index.html' : m[1].replace(/^\//, '');
+    let p = m[1].startsWith('/') ? m[1].slice(1) : path.posix.join(path.posix.dirname(f), m[1]);
+    if (/(^|\/)$|^\.\/?$/.test(p) || p === '') p = path.posix.join(p, 'index.html');
     if (!fs.existsSync(path.join(out, p))) die(`${f} links to ${m[1]}, which is not in the build`);
   }
 }
@@ -251,7 +372,7 @@ for (const f of PAGES) {
   same('types', [...shown].sort(), types.map((t) => t.name).sort());
   const data = {}; new Function('window', fs.readFileSync(path.join(out, 'data.js'), 'utf8'))(data);
   same('order in the gallery and on the start page', shown, data.ARCHISTRY.types.map((t) => t.name));
-  for (const m of html.matchAll(/<section class="gcat" id="([^"]+)"([\s\S]*?)<\/section>/g)) { const h = all(/<h3>([^<]+)<\/h3>/g, m[2]); same(`names in ${m[1]} from A to Z`, h, [...h].sort(byName)); }
+  for (const m of html.matchAll(/<section class="gcat" id="([^"]+)"([\s\S]*?)<\/section>/g)) { const h = all(/<h3><a [^>]*>([^<]+)<\/a><\/h3>/g, m[2]); if (!h.length) bad.push(`no names found in ${m[1]}`); same(`names in ${m[1]} from A to Z`, h, [...h].sort(byName)); }
   same('number of types', per.flat().length, types.length);
   same('counts on the pills', all(/<small>(\d+)<\/small>/g).map(Number), [types.length, ...per.map((p) => p.length)]);
   same('counts beside the headings', all(/<span class="stage"[^>]*>(\d+) types/g).map(Number), per.map((p) => p.length));

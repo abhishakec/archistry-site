@@ -1,0 +1,55 @@
+{
+  "title": "Defect Lifecycle Diagram for Salesforce SIT and UAT",
+  "h1": "Salesforce defect lifecycle diagram",
+  "description": "A clear defect lifecycle for Salesforce testing: new, triage, open, fixed, retest, closed, rejected and reopened, with advice on agreeing each status.",
+  "answer": "In a defect lifecycle diagram, each box is a status a bug can hold and each arrow is the event that moves it. Agree it before SIT and UAT begin, and testers, developers and the test lead will know who has the next action on every defect.",
+  "when": [
+    "Before testing starts, to set up the statuses in your tracking tool so they match how people work.",
+    "When defects sit untouched, because the diagram exposes a status that no one owns.",
+    "While onboarding business testers in UAT, who need to know that Fixed does not yet mean Closed."
+  ],
+  "include": [
+    [
+      "Owner per status",
+      "Say who must act next. A status without an owner becomes a parking place."
+    ],
+    [
+      "Triage rule",
+      "State who decides whether it is a valid defect, how often, and on what grounds."
+    ],
+    [
+      "Rejection reasons",
+      "List them, such as duplicate or works as designed, so testers can learn from the answer."
+    ],
+    [
+      "Retest and reopen",
+      "Show that the tester confirms the fix in the test org before closing."
+    ]
+  ],
+  "read": "A tester raises a defect as New. Daily triage asks Valid defect? A No sends it to Rejected. A Yes makes it Open and assigned to a developer. Once the fix is merged and deployed it is Fixed. A failed retest returns it to Open along the dashed line.",
+  "mistakes": [
+    [
+      "Letting developers close their own fixes",
+      "Closure should follow a retest by someone who can confirm the behaviour, usually the person who raised it."
+    ],
+    [
+      "Mixing change requests into defects",
+      "If the system does what was agreed, log a change instead. Otherwise the defect count hides new scope."
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between severity and priority?",
+      "Severity says how badly the defect affects the system or the business. Priority says how soon to fix it. Record both, because a cosmetic fault on a key screen can be urgent."
+    ],
+    [
+      "Should there be a Deferred status?",
+      "Add one if you allow known defects to go live. Give each a named approver and a target release. The example leaves it out."
+    ]
+  ],
+  "related": [
+    "test-strategy",
+    "traceability-matrix",
+    "state-lifecycle"
+  ]
+}

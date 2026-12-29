@@ -1,0 +1,26 @@
+{
+  "title": "Data Cloud Architecture Diagram Example (Data 360)",
+  "h1": "Salesforce Data Cloud architecture diagram",
+  "description": "A layered Data Cloud architecture from sources to activation, with ingestion, zero copy, identity resolution, companion orgs and analytics on one page.",
+  "answer": "Data Cloud, now also called Data 360, pulls customer data from many places into one governed model. An architecture diagram of it traces that route from sources to analytics, agents and campaigns, and makes clear which data is copied and which stays where it is.",
+  "when": [
+    "When you pitch or scope Data Cloud, so sponsors see it as part of the landscape and not a separate box.",
+    "Before connecting warehouses or lakes, to decide per source between ingestion and zero copy.",
+    "When several Salesforce orgs need the same profile, because the home org and companion orgs must be settled early."
+  ],
+  "include": [
+    ["Layers in reading order", "Sources at the bottom, then integration, Data Cloud, analytics and applications at the top."],
+    ["Copy or zero copy", "Draw them with different lines. It affects cost, freshness and where governance must apply."],
+    ["The pipeline inside", "Show data streams, data lake objects, data model objects, unified profiles and segments."],
+    ["Consumers", "Name the companion orgs, reporting tools and activation targets that justify the work."]
+  ],
+  "read": "Read from the bottom up. Salesforce orgs, web and mobile and files arrive through connectors and the Ingestion API. Snowflake and an Amazon S3 lakehouse connect by zero copy. The Data 360 home org unifies the data, serves Tableau and other BI tools, reaches the Sales, Service and Partner orgs through Data Cloud One and activates to marketing and ad platforms.",
+  "mistakes": [
+    ["Listing connectors with no purpose", "Start from the use case and keep the sources that feed it. Each extra source adds mapping and running cost."],
+    ["Drawing zero copy as an ingest arrow", "Readers will think the data moves. A federated data lake object points to the external table instead."]
+  ],
+  "faq": [
+    ["Is Data Cloud the same as Data 360?", "Yes. Data 360 is the newer name for Data Cloud, and both still appear in documentation and conversation."]
+  ],
+  "related": ["data-cloud-mapping", "system-landscape", "solution-architecture"]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Wireframe Examples: Screens and Notes",
+  "h1": "Salesforce wireframe",
+  "description": "A three screen Salesforce wireframe for escalating a case, with click paths and notes marking standard, configured and custom parts. Agree scope early.",
+  "answer": "A Salesforce wireframe is a grey draft of each screen and the clicks between them. It names real objects, fields and buttons but leaves out colour and values, so a team can agree what belongs on the page and what must be built before anyone designs it.",
+  "when": [
+    "In requirements workshops, because grey boxes keep the talk on content and away from styling.",
+    "Before estimating, since marking each part as standard, configured or custom shows where the work is.",
+    "When a user story spans several screens and testers need to know the expected route."
+  ],
+  "include": [
+    ["Only the key screens", "Two to four usually tell the story. Count a modal window as a screen."],
+    ["Click paths", "Draw each arrow from the exact button or row that triggers it, with a short label."],
+    ["Numbered notes", "Record sort order, filters, required fields and audience, which a picture cannot show."],
+    ["Real names, no values", "Use the field labels from your org and grey bars for data, so nobody debates sample text."]
+  ],
+  "read": "Escalate a Case starts on My Open Cases. Clicking case 00012345 opens the record page with highlights, path, milestones and Knowledge. Escalate Case opens a window asking for a reason and queue. Six notes below mark two standard parts, two configured and two custom, including a line test.",
+  "mistakes": [
+    ["Polishing it too soon", "Icons and brand colours invite opinions on looks before the content is settled."],
+    ["Annotating the obvious", "A note that says this is a button wastes space. Keep notes for rules, data and visibility."]
+  ],
+  "faq": [
+    ["What is the difference between a wireframe and a mockup?", "A wireframe agrees structure and behaviour in grey. A mockup shows the near final Salesforce look, with values and working clicks."]
+  ],
+  "related": ["lightning-page-mockup", "user-story-map", "fit-gap-analysis"]
+}

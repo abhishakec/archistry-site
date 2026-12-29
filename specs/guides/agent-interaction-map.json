@@ -1,0 +1,26 @@
+{
+  "title": "Agentforce Agent Interaction Map: Design Example",
+  "h1": "Agentforce agent interaction map",
+  "description": "Plan a whole Agentforce agent on one page: channels, subagents, actions, grounding data, guardrails and escalation, with a retail service example.",
+  "answer": "An agent interaction map shows an entire AI agent on one page: who talks to it, through which channels, which subagent handles each request, what actions it may run, what data grounds it and when a person takes over. It is the design view to agree before building.",
+  "when": [
+    "When scoping a new agent, because the subagent list shows what it will and will not answer.",
+    "During security review, to see every system the agent reads or writes.",
+    "Before splitting work across a team, so each builder gets one subagent and knows the shared rules."
+  ],
+  "include": [
+    ["Channels and users", "Name where conversations start, since identity checks differ between web chat and messaging."],
+    ["Distinct classification descriptions", "Write the text on each incoming line so two subagents never claim the same request."],
+    ["Actions with real targets", "Add the Flow, Apex class or prompt behind each action to expose what still needs building."],
+    ["Global rules and escalation", "Show agent-wide instructions, guardrails and the queue that receives handoffs."]
+  ],
+  "read": "The Retail Service Agent takes requests from web chat, WhatsApp and a mobile app. It has three subagents, for order status and delivery, returns and refunds, and product questions, plus escalation to a Tier 2 queue. Dashed lines link actions to Order Management, the carrier API, Knowledge and Data Cloud, shown as Data 360.",
+  "mistakes": [
+    ["One agent for everything", "A long list of overlapping subagents makes routing unreliable. Merge them or design a second agent."],
+    ["Forgetting the way out", "Every design needs a route to a person, with the conversation summary attached."]
+  ],
+  "faq": [
+    ["Service agent or employee agent?", "An Agentforce Service Agent serves customers. An Agentforce Employee Agent helps internal users. Label the map, because access and channels differ."]
+  ],
+  "related": ["agent-instruction-diagram", "solution-architecture", "omni-channel-routing"]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Project Plan: Gantt Chart With Sprints",
+  "h1": "Salesforce project plan and Gantt chart",
+  "description": "A sprint-level Gantt for a Salesforce release: design, build, test, data and go-live, with dependencies, milestones, progress and the critical path.",
+  "answer": "A Salesforce project plan drawn as a Gantt chart places each work package on a calendar, with its duration, dependencies and milestones. It shows which tasks can overlap and which chain of work sets the go-live date, so you know where a slip really hurts.",
+  "when": [
+    "After estimating, to check that sprints, people and test windows actually fit before the target date.",
+    "In a weekly status meeting, where progress against today's line is quicker to read than a task list.",
+    "When someone asks to add scope, so you can show which later work would move."
+  ],
+  "include": [
+    [
+      "Work packages",
+      "Keep bars at the level of data model, integration or UAT. Daily tasks belong on the sprint board."
+    ],
+    [
+      "Critical path",
+      "Mark the chain with no spare time and watch it first."
+    ],
+    [
+      "Data rehearsals",
+      "Plan mock loads as visible work, not as a line inside cutover."
+    ],
+    [
+      "Status and progress",
+      "Update both on a fixed day, so the chart stays trusted."
+    ]
+  ],
+  "read": "Six two-week sprints run from 1 February 2027. The heavy line links Data model and sharing, ERP integration, System integration test, User acceptance test and Cutover. On the 3 March today line, ERP integration is at risk at 25%. Go-live follows on 26 April.",
+  "mistakes": [
+    [
+      "Starting testing when building should end, with no slack",
+      "One late story then squeezes SIT. The example leaves only a weekend before SIT and before UAT, so consider a longer buffer."
+    ],
+    [
+      "Showing every dependency",
+      "A web of arrows hides the ones that matter. Draw those that would move a date."
+    ]
+  ],
+  "faq": [
+    [
+      "Can a Gantt chart work with agile delivery?",
+      "Yes, if it stays high level. It fixes milestones and outside dependencies, while the backlog decides what goes into each sprint."
+    ]
+  ],
+  "related": [
+    "roadmap",
+    "cutover-plan",
+    "risk-matrix"
+  ]
+}

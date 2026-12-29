@@ -1,0 +1,26 @@
+{
+  "title": "Data Flow Diagram Example: Salesforce Data Migration",
+  "h1": "Salesforce data migration flow diagram",
+  "description": "A legacy CRM migration data flow with staging, cleansing, Bulk API 2.0 upserts, a reject loop, reconciliation and cutover sign-off on one page.",
+  "answer": "A Salesforce migration is safe only when you can say where every record came from and where it went. A data flow diagram shows that route, from legacy systems through staging and cleansing into the org, including how failures are corrected and totals checked.",
+  "when": [
+    "Before building load jobs, to agree the stages and who owns each handover.",
+    "When data comes from several places, such as a CRM plus regional spreadsheets, and duplicates are certain.",
+    "When auditors or business owners ask how you will prove that nothing was lost."
+  ],
+  "include": [
+    ["Every source", "Count the spreadsheets and marketing exports too. They often hold the data people care most about."],
+    ["A staging area", "Keep raw copies there, so you can rerun a transformation without extracting again."],
+    ["Record keys", "Store the legacy ID as an External ID and upsert on it, so a rerun updates records instead of duplicating them."],
+    ["Failure and proof paths", "Draw rejected rows, their correction loop and a reconciliation step with counts and samples."]
+  ],
+  "read": "Follow stages 1 to 6 from left to right. Legacy CRM, spreadsheets and marketing lists land in the staging database. Records are deduplicated, mapped and keyed, then loaded with Bulk API 2.0, parents first. Below, failed rows move from the reject queue to data stewards and back to staging, while reconciliation leads to cutover sign-off.",
+  "mistakes": [
+    ["Drawing only the happy path", "Some rows will fail. Show where they go, who fixes them and how they are reloaded."],
+    ["Loading children before parents", "Contacts and cases need their accounts first, or the lookup values will not resolve."]
+  ],
+  "faq": [
+    ["Data flow diagram or field mapping?", "The flow shows the route and the stages. A field mapping shows which source field becomes which target field. A migration normally needs both."]
+  ],
+  "related": ["cutover-plan", "data-model", "data-cloud-mapping"]
+}

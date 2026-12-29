@@ -1,0 +1,26 @@
+{
+  "title": "User Story Map Example: Salesforce Field Service",
+  "h1": "Salesforce user story map example",
+  "description": "A Field Service story map with five activities, three release slices and story points. See how to slice an MVP that still covers the whole working day.",
+  "answer": "Can your first release take someone through a real piece of work from start to end? A user story map shows this by arranging stories under the activities people perform, in order, then slicing them into releases, which a flat backlog cannot do.",
+  "when": [
+    "After discovery, to turn what you heard into a backlog that the team and sponsor can see on one page.",
+    "When scope must shrink, because you can move cards down a slice and watch which activities go thin.",
+    "Before release planning, so points per slice can be compared with what the team can deliver."
+  ],
+  "include": [
+    ["A backbone of activities", "Put the user's activities left to right, such as Plan the day and Do the job, with the role under each."],
+    ["Slices with a goal", "Give every release one sentence of purpose. It decides arguments about what belongs there."],
+    ["Short story titles", "Write what the user does, for example Collect the customer signature. Acceptance criteria live in the backlog tool."],
+    ["Estimates", "Add points to each card. Totals per slice show an overloaded release early."]
+  ],
+  "read": "Five activities follow a technician's day, from Plan the day to Follow up. The MVP row covers every one of them and totals 45 points, aimed at paperless visits in one region. Release 2 holds 37 points on fewer trips and faster payment. The Later row holds 52 points of Agentforce and AI stories.",
+  "mistakes": [
+    ["Using features or objects as the columns", "Columns are things users do. A column called Work Order hides the journey and leaves gaps unnoticed."],
+    ["An MVP that stops halfway", "If technicians can see a job but cannot close it, they stay on paper. Take a thin story from each activity."]
+  ],
+  "faq": [
+    ["User story map or product backlog?", "The backlog is the ordered list you build from. The map is the picture that explains the order and shows what each release leaves out."]
+  ],
+  "related": ["customer-journey", "prioritization-matrix", "roadmap"]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Current State vs Future State Diagram for Salesforce",
+  "h1": "Current and future state diagram",
+  "description": "An as-is to to-be example for customer service: what to retire, what Service Cloud replaces, which systems stay and which needs are still open.",
+  "answer": "A current and future state diagram puts today's systems beside the target design and draws what replaces what. It turns a vague move to Salesforce into a list of things to retire, keep, add or still decide, each of which someone can own.",
+  "when": [
+    "For a business case, because a sponsor can see what will be switched off as well as what will be bought.",
+    "Before planning data migration, since every replacement line raises the question of what data moves.",
+    "When users fear losing a tool, to show plainly whether it goes, stays or has no successor yet."
+  ],
+  "include": [
+    [
+      "A status for each item",
+      "Mark retire, keep, new or gap. An unmarked box leaves readers to guess its fate."
+    ],
+    [
+      "Replacement lines",
+      "Connect each old tool to its successor and label what moves, such as emails or open jobs."
+    ],
+    [
+      "Today's problem",
+      "Add a short fact under each old system, so the reason for change travels with the picture."
+    ],
+    [
+      "Unfunded needs",
+      "Give gaps their own area. Hiding them creates expectations the project will not meet."
+    ]
+  ],
+  "read": "Read left to right. Shared mailbox gives way to Email-to-Case and Dispatch spreadsheet to Field Service. Phone system is kept and feeds Partner Contact Center. Service Cloud is the hub, reaching Billing system and SAP S/4HANA through MuleSoft. Outage alerts and Customer help centre remain open.",
+  "mistakes": [
+    [
+      "Drawing the future only",
+      "Without the current side nobody can check that each job done today has a home tomorrow."
+    ],
+    [
+      "Implying one big switch",
+      "The picture shows the target, not the order. Put phases in a roadmap and link the two."
+    ]
+  ],
+  "faq": [
+    [
+      "How is this different from a fit-gap analysis?",
+      "This diagram compares systems, old against new. A fit-gap analysis goes requirement by requirement and says how Salesforce would meet each one."
+    ]
+  ],
+  "related": [
+    "fit-gap-analysis",
+    "solution-architecture",
+    "roadmap"
+  ]
+}

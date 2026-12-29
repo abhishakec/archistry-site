@@ -1,0 +1,27 @@
+{
+  "title": "Salesforce Integration Architecture Diagram Example",
+  "h1": "Salesforce integration architecture diagram",
+  "description": "An order-to-cash integration diagram with Order Management, MuleSoft, SAP, billing, tax and payments, plus security, monitoring and status returns.",
+  "answer": "An integration architecture diagram lists every interface between Salesforce and other systems, showing direction, style and purpose. It tells developers what to build and support teams where a failure can occur, so it needs more than boxes joined by unlabelled lines.",
+  "when": [
+    "During solution design, to decide what goes through middleware and what calls a system directly.",
+    "Before estimating, since each interface needs its own build, error handling and tests.",
+    "When handing over to support, who must know which system sends what when an order gets stuck."
+  ],
+  "include": [
+    ["One line per interface", "Label it with the business action, such as Create order or Capture."],
+    ["Style of each link", "Separate request and reply calls from events and status messages coming back."],
+    ["Security", "Show named credentials, the identity provider and which permission set may call out."],
+    ["Operations", "Include API management and monitoring, so someone is told when a call fails."],
+    ["An interface table", "Keep protocol, frequency, volume and owner beside the picture, one row per line."]
+  ],
+  "read": "Five kinds of buyer and user enter on the left through Commerce, Sales Cloud, Experience Cloud and Service Cloud. All of them feed Order Management. It sends order events to MuleSoft, which calls SAP S/4HANA, billing, tax and payment services. Dashed lines bring order status and shipment status back.",
+  "mistakes": [
+    ["Point-to-point lines everywhere", "Each new system multiplies connections. Route shared traffic through one layer where it earns its cost."],
+    ["No return path", "Users need to see what happened to an order. Draw how status and errors come back."]
+  ],
+  "faq": [
+    ["Integration architecture or sequence diagram?", "Use the architecture to show which interfaces exist. Use a sequence diagram to show the order of calls within one of them."]
+  ],
+  "related": ["sequence", "oauth-flow", "data-flow"]
+}

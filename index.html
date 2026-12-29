@@ -14,14 +14,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<title>Archistry: architect-grade Salesforce diagrams for AI agents</title>
-<meta name="description" content="Describe a Salesforce diagram in a sentence and get an interactive HTML page and an editable draw.io file. {{TYPES}} diagram types, from discovery to go-live. Free and MIT licensed.">
+<title>Salesforce Diagram Generator for AI Agents | Archistry</title>
+<meta name="description" content="Describe a Salesforce diagram in a sentence and get an editable draw.io file and an interactive HTML page. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
 <meta name="theme-color" content="#f3edff">
 <link rel="canonical" href="https://archistry.dev/">
 <link rel="icon" type="image/svg+xml" href="brand/archistry-mark.svg">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Archistry: architect-grade Salesforce diagrams for AI agents">
-<meta property="og:description" content="Describe a Salesforce diagram in a sentence and get an interactive HTML page and an editable draw.io file. {{TYPES}} diagram types, from discovery to go-live. Free and MIT licensed.">
+<meta property="og:title" content="Salesforce Diagram Generator for AI Agents | Archistry">
+<meta property="og:description" content="Describe a Salesforce diagram in a sentence and get an editable draw.io file and an interactive HTML page. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
 <meta property="og:url" content="https://archistry.dev/">
 <meta property="og:image" content="https://archistry.dev/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -36,7 +36,8 @@
 </script>
 <link rel="stylesheet" href="assets/style.css">
 <script>try{if(!sessionStorage.getItem("archistry-seen")){sessionStorage.setItem("archistry-seen","1");document.documentElement.classList.add("m-enter")}}catch(e){}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Archistry","version":"{{VERSION}}","description":"An AI-agent skill that draws Salesforce diagrams as editable draw.io files and interactive HTML pages.","codeRepository":"https://github.com/abhishakec/archistry","license":"https://opensource.org/licenses/MIT","programmingLanguage":"JavaScript","runtimePlatform":"Node.js 18+"}</script>
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Archistry for AI agents">
+<script type="application/ld+json">{{SITE_LD}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -201,7 +202,7 @@
         <div class="ask"><span class="ask__who" aria-hidden="true"><svg><use href="#i-user"/></svg></span><div class="ask__say"><div class="ask__top"><small>Ask your agent</small><button class="copy" type="button" data-copy-from="#d-ask"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span><span class="sr"> the diagram request</span></button></div><p id="d-ask"></p></div></div>
         <div class="detail__act">
           <a class="btn btn--primary" id="d-live" href="examples/solution-architecture.html" target="_blank" rel="noopener">Open it live in a new tab <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn" id="d-drawio" href="examples/solution-architecture.drawio" download>Download the draw.io file</a>
+          <a class="btn" id="d-drawio" href="examples/solution-architecture.drawio" download>Download the draw.io file</a><a class="link" id="d-guide" href="diagrams/solution-architecture/">Read the guide <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </div>

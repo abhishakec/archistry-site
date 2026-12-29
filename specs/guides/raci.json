@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce RACI Matrix Example for Implementations",
+  "h1": "Salesforce implementation RACI",
+  "description": "A RACI for a Service Cloud rollout across seven roles, from discovery to release, showing who does each activity and who signs it off.",
+  "answer": "For each project activity, a RACI matrix names who is Responsible, Accountable, Consulted and Informed. It prevents two common failures on Salesforce projects: work that nobody does and decisions that several people think they own.",
+  "when": [
+    "At kick-off, to agree sign-off rights before the first design is waiting for approval.",
+    "When a partner and a client team share delivery, because duties blur at the join.",
+    "Before go-live, so the go or no-go call has one named decision maker."
+  ],
+  "include": [
+    [
+      "Activities, not tasks",
+      "Use rows such as Data model and sharing design. A row for every ticket will never be kept current."
+    ],
+    [
+      "One Accountable per row",
+      "Exactly one role answers for the result. Several As mean nobody does."
+    ],
+    [
+      "Roles as columns",
+      "Name roles rather than people, and keep a separate list of who holds each."
+    ],
+    [
+      "Honest blanks",
+      "Leave a dash where a role has no part. Informing everyone by default creates noise."
+    ]
+  ],
+  "read": "Activities are grouped into Discover, Design, Build & Test and Release. The Solution Architect is accountable for both design rows and for build, while the Dev Team is responsible. BA and QA Lead share responsibility for test execution. On Go / no-go decision, the Sponsor is A and the Product Owner is R.",
+  "mistakes": [
+    [
+      "Making everyone Consulted",
+      "Each C is a meeting or a wait. Keep it for people whose input can change the outcome."
+    ],
+    [
+      "Filing it after kick-off",
+      "Review it when roles change or a phase starts, or it stops matching how work happens."
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between Responsible and Accountable?",
+      "Responsible people do the work. The Accountable person owns the outcome and approves it. One person can be both on a small team."
+    ]
+  ],
+  "related": [
+    "org-chart",
+    "project-plan",
+    "stakeholder-map"
+  ]
+}

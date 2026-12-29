@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Sharing Model Diagram: OWD to Restrictions",
+  "h1": "Salesforce sharing model diagram",
+  "description": "A layered Salesforce sharing model example, from permissions and org-wide defaults to sharing rules and restriction rules. See what to show in each layer.",
+  "answer": "A Salesforce sharing model diagram shows, layer by layer, how users come to see records. It starts with object permissions and organisation-wide defaults, then adds the role hierarchy, sharing rules, teams and manual sharing. It helps a team explain why one person sees a record and another does not.",
+  "when": [
+    "Before you set organisation-wide defaults, because every later layer depends on how closed that baseline is.",
+    "When a security or audit review asks who can see cases or opportunities, since one picture answers faster than Setup screens.",
+    "While troubleshooting an access complaint, to check each layer in order and stop guessing."
+  ],
+  "include": [
+    ["Object and field access first", "Sharing never gives a user an object that their profile or permission sets do not allow. Keep that layer visibly separate."],
+    ["A default per object", "Write Private, Public Read Only or Controlled by Parent beside each object that matters to the design."],
+    ["A reason on every rule", "Say who gets what, such as EMEA accounts shared with EMEA Service. A box that only says sharing rules explains nothing."],
+    ["Narrowing controls", "Put restriction rules at the end and mark them as the layer that takes visibility away."]
+  ],
+  "read": "Read the Record Access example from top to bottom. Layer 0 covers profiles, permission sets and field-level security. Account, Opportunity and Case then start Private. The role hierarchy, two sharing rules, teams, manual sharing and Apex managed sharing open access. Layer 5 narrows some of it again.",
+  "mistakes": [
+    ["Using the role hierarchy as an org chart", "Roles exist to pass record access upwards. Model who needs to see the data, not who signs holiday requests."],
+    ["Expecting restriction rules on any object", "They cover only certain objects, including custom objects, tasks, events and contracts. Do not plan them for accounts, cases or opportunities."]
+  ],
+  "faq": [
+    ["Can the role hierarchy be switched off?", "For custom objects you can clear Grant Access Using Hierarchies. For standard objects it stays on, so managers inherit access from the roles below them."]
+  ],
+  "related": ["role-hierarchy", "permission-matrix", "territory-model"]
+}

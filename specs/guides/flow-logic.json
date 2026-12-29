@@ -1,0 +1,51 @@
+{
+  "title": "Salesforce Flow Diagram Example: Document Any Flow",
+  "h1": "Salesforce Flow logic diagram",
+  "description": "Document a Salesforce Flow element by element. See a case escalation example with start conditions, a decision, fault paths and plain-English notes.",
+  "answer": "A Flow logic diagram shows what one Salesforce Flow or Apex trigger does, element by element, from its start conditions to each end. It lets an admin or tester check the logic, the outcomes and the failure handling without opening every element in the builder.",
+  "when": [
+    "Before you change a flow somebody else built, so you can see which branches your edit will affect.",
+    "When writing test cases, because each decision outcome and fault path needs at least one.",
+    "While a flow is still a requirement, to settle the logic with the business before building it."
+  ],
+  "include": [
+    [
+      "Start settings",
+      "Record the object, the trigger, the entry conditions and whether it runs before or after save."
+    ],
+    [
+      "Named outcomes",
+      "Label every decision path, including the Default Outcome, with words from the business rule."
+    ],
+    [
+      "Fault paths",
+      "Show what happens when a data element or action fails, and who hears about it."
+    ],
+    [
+      "Purpose of each element",
+      "Write why the step exists. A list of field names tells a reader very little."
+    ]
+  ],
+  "read": "Case Escalation starts when a Case is updated to meet its two conditions. It gets the active entitlement, then asks Premium Support? Premium cases go to the Tier 2 queue and the duty manager is notified. Others get a follow-up task. Faults from the lookup or the assignment lead to Log Fault.",
+  "mistakes": [
+    [
+      "Expecting it to run for new cases",
+      "This trigger is set to updated records only. A case created as High priority does not start it."
+    ],
+    [
+      "Leaving later steps without fault handling",
+      "Create Follow-Up Task and Add Case Comment can fail too, and the example draws no fault path for them. Decide whether yours needs one."
+    ]
+  ],
+  "faq": [
+    [
+      "Can I generate the diagram from an existing flow?",
+      "Yes. Archistry reads a flow-meta.xml file and drafts the elements and paths. Review the descriptions afterwards, so they explain why each step is there."
+    ]
+  ],
+  "related": [
+    "state-lifecycle",
+    "class-diagram",
+    "test-strategy"
+  ]
+}

@@ -5,6 +5,7 @@
       The drawn icon stays when the player cannot load, when the page is opened from disk, and with reduced motion. */
 (function () {
   'use strict';
+  var here = document.currentScript.src.replace(/head\.js.*$/, ''); // the guides sit two folders down
   var nav = document.querySelector('.nav'); if (!nav) return;
   /* home page: the header's Install button stays quiet while the big one is still in view */
   var lead = document.querySelector('.hero__act');
@@ -67,7 +68,7 @@
     area.addEventListener('focusin', go); area.addEventListener('focusout', rest);
   }
   function load() {
-    var s = document.createElement('script'); s.src = 'assets/vendor/lottie_light.min.js'; s.async = true;
+    var s = document.createElement('script'); s.src = here + 'vendor/lottie_light.min.js'; s.async = true;
     s.onload = function () { Array.prototype.forEach.call(hosts, play); };
     document.head.appendChild(s);
   }

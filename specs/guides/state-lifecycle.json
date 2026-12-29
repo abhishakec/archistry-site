@@ -1,0 +1,26 @@
+{
+  "title": "Salesforce Case Status Lifecycle Diagram Example",
+  "h1": "Case status lifecycle diagram",
+  "description": "A Case state diagram from New to Closed, with waiting, escalation and reopening. Define allowed status changes before you write rules or build reports.",
+  "answer": "A state lifecycle diagram shows every status a Salesforce record can hold and what moves it from one to the next. It settles arguments about picklist values and reopening, and gives admins and testers a clear list of allowed changes for cases, leads, orders or any custom object.",
+  "when": [
+    "Before changing a status picklist, because reports, automations and entitlements often depend on the old values.",
+    "When teams use the same status differently and dashboards no longer agree.",
+    "While writing test scripts, since each arrow is one change to prove and each missing arrow one to block."
+  ],
+  "include": [
+    ["Real picklist values", "Use the exact status names, so the picture and the org never drift apart."],
+    ["A trigger on every arrow", "Write the event, such as Customer replies. Without it nobody knows who changes the status."],
+    ["Return paths", "Show reopening and de-escalation. They are where most disputes and reporting errors start."],
+    ["Time rules", "State automatic moves and their timing, such as closing after five days of silence."]
+  ],
+  "read": "Case Status Lifecycle runs from New to Working, Resolved and Closed. Working can pause at Waiting on Customer or move to Escalated, and both return to Working. A resolved case reopens if the customer comes back, or closes after 5 days with no reply. Closed leads only to the end.",
+  "mistakes": [
+    ["Mixing tasks and statuses", "Call the customer is an action, not a state. Each box should describe where the record is now."],
+    ["Assuming Salesforce enforces the arrows", "A picklist alone allows any jump. Block forbidden changes with validation rules or other controls."]
+  ],
+  "faq": [
+    ["State diagram or process diagram?", "A state diagram follows one record's statuses. A process diagram shows who does which task, in what order."]
+  ],
+  "related": ["business-process-detail", "defect-lifecycle", "omni-channel-routing"]
+}

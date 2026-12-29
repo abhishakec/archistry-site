@@ -1,0 +1,55 @@
+{
+  "title": "Lead to Cash Process Diagram: Salesforce Overview",
+  "h1": "Lead to cash process diagram",
+  "description": "A one-page lead to cash example for Salesforce and ERP, with team lanes, system colours and a link to the detailed quote to order map.",
+  "answer": "A business process overview shows the main stages of an end-to-end process on one page, such as lead to cash, and which team owns each. Sponsors use it to agree the boundaries of a programme before anyone argues about individual steps.",
+  "when": [
+    "At the start of a programme, to agree where the process begins and ends and so what you are funding.",
+    "In a steering group, where leaders need the whole chain on one screen to choose what to tackle first.",
+    "Before detailed mapping, because it gives each workshop one stage and stops two workshops covering the same ground."
+  ],
+  "include": [
+    [
+      "Eight to ten steps",
+      "Name stages, not clicks. If a stage needs a decision diamond, it belongs on a detail map."
+    ],
+    [
+      "A lane for each team",
+      "Lanes answer who is accountable for the stage, so use team names the business already uses."
+    ],
+    [
+      "The system behind each stage",
+      "Use box colour for where the work runs, for example Salesforce or the ERP, and explain it in the key."
+    ],
+    [
+      "Links to detail",
+      "Mark a stage that has its own map with a badge and a link, so readers can drill down."
+    ]
+  ],
+  "read": "Follow Lead to Cash from Campaign launched to Payment received. Marketing and Sales work in Salesforce. Deliver goods, Invoice customer and Collect payment run in SAP S/4HANA, shown by the colour change. Quote to Order carries a Details badge that opens its own swimlane map.",
+  "mistakes": [
+    [
+      "Repeating steps in the overview and the detail map",
+      "End each stage where the next starts. Here Quote to Order stops at the order, and delivery is a later stage."
+    ],
+    [
+      "Organising by department charts",
+      "Draw only the teams that do something in this process. Empty lanes add height and no meaning."
+    ]
+  ],
+  "faq": [
+    [
+      "What is the difference between an overview and a detailed process map?",
+      "An overview shows stages and owners with no decisions. A detail map takes one stage and shows its steps, decisions and exceptions."
+    ],
+    [
+      "Where does lead to cash end?",
+      "In this example it ends when payment is received, not when the opportunity is won. Agree your own end point early."
+    ]
+  ],
+  "related": [
+    "business-process-detail",
+    "capability-map",
+    "value-stream-map"
+  ]
+}

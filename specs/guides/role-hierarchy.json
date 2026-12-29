@@ -1,0 +1,27 @@
+{
+  "title": "Salesforce Role Hierarchy Diagram Example and Guide",
+  "h1": "Salesforce role hierarchy diagram",
+  "description": "A sales and service role hierarchy example with user counts and a partner role, showing how record access rolls up when org-wide defaults are Private.",
+  "answer": "Why can a manager open a record that a colleague cannot? Often the answer is the role hierarchy. A diagram of it shows how record access rolls up, so that a user can generally reach records owned by or shared with people in roles below.",
+  "when": [
+    "When you set up sharing for a new org, because sharing rules added later build on these roles.",
+    "After a reorganisation, to check which managers would gain or lose sight of records.",
+    "When someone sees more than expected, because a role placed too high is a common reason."
+  ],
+  "include": [
+    ["Roles, not job titles", "Merge titles that need the same access. The hierarchy does not have to copy the HR chart."],
+    ["Levels", "Band executives, directors and front line so depth is obvious."],
+    ["User counts", "They show which roles are crowded and where a change affects many people."],
+    ["External roles", "Mark partner roles differently and check who sits above them."]
+  ],
+  "read": "The CEO sits above two branches. Under VP Global Sales, two regional directors each have three rep roles, and the Channel Manager sits over 60 partner users. Under VP Customer Service, two tiers of service manager have their own teams. A Sales Director EMEA gains no access to Americas records through roles.",
+  "mistakes": [
+    ["Expecting peers to see each other", "Sales Rep UK and Sales Rep DACH sit side by side. Use a sharing rule or team if they must collaborate."],
+    ["Using roles to grant object rights", "Roles open records. Permission sets and profiles decide whether a user can use the object at all."]
+  ],
+  "faq": [
+    ["Can I stop access rolling up the hierarchy?", "For custom objects, yes, by clearing Grant Access Using Hierarchies in Sharing Settings. It cannot be changed for standard objects."],
+    ["Role hierarchy or org chart?", "An org chart shows reporting lines. A role hierarchy shows data visibility, and the two often differ."]
+  ],
+  "related": ["sharing-model", "territory-model", "permission-matrix"]
+}
