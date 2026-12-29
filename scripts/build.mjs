@@ -224,7 +224,7 @@ const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const org = { '@type': 'Organization', '@id': SITE + '#org', name: 'Archistry', url: SITE, logo: SITE + 'assets/share.png', sameAs: [REPO] };
 const siteLd = json({ '@context': 'https://schema.org', '@graph': [org,
   { '@type': 'WebSite', '@id': SITE + '#site', name: 'Archistry', url: SITE, publisher: { '@id': SITE + '#org' }, inLanguage: 'en' },
-  { '@type': 'SoftwareApplication', '@id': SITE + '#app', name: 'Archistry', url: SITE, description: `A free skill for AI agents that draws ${types.length} types of Salesforce diagram as editable draw.io files and interactive HTML pages.`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', softwareRequirements: 'Node.js 18 or later', softwareVersion: version, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, image: SITE + 'assets/share.png', downloadUrl: REPO, author: { '@type': 'Person', name: 'Abhishake Chandra', url: 'https://github.com/abhishakec' }, publisher: { '@id': SITE + '#org' } },
+  { '@type': 'SoftwareApplication', '@id': SITE + '#app', name: 'Archistry', url: SITE, description: `A free skill for AI agents that draws ${types.length} types of Salesforce diagram as interactive, editable HTML pages, with draw.io files and images on request.`, applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux', softwareRequirements: 'Node.js 18 or later', softwareVersion: version, license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, image: SITE + 'assets/share.png', downloadUrl: REPO, author: { '@type': 'Person', name: 'Abhishake Chandra', url: 'https://github.com/abhishakec' }, publisher: { '@id': SITE + '#org' } },
 ] });
 const DATE = '2026-12-29'; // the day the guides were written; a guide that changes later gets its own "updated"
 const guides = Object.fromEntries(list.map((t) => {
@@ -300,7 +300,7 @@ ${top}# Example prompt
 for (const t of list) fs.writeFileSync(path.join(out, 'diagrams', t.name + '.md'), mdGuide(t) + `\nAll diagram types: ${SITE}llms.txt\n`);
 const llmsHead = `# Archistry
 
-> Archistry is a free, MIT-licensed skill that lets an AI agent draw Salesforce diagrams from a plain request. It covers ${types.length} diagram types, from stakeholder maps to cutover plans. Each diagram is an editable draw.io file and an interactive HTML page.
+> Archistry is a free, MIT-licensed skill that lets an AI agent draw Salesforce diagrams from a plain request. It covers ${types.length} diagram types, from stakeholder maps to cutover plans. By default it makes one interactive HTML diagram that can be edited in the browser. draw.io, PNG, JPG and SVG files are made only when the user explicitly asks for them.
 
 - Current version: ${version}
 - Needs Node.js 18 or later. There is nothing to npm install. PNG and JPG export uses an installed Chrome, Edge or Chromium.

@@ -1,7 +1,7 @@
 {
   "type": "data-flow",
   "eyebrow": "Archistry",
-  "title": "One request, two editable files",
+  "title": "One request, one page you can edit",
   "subtitle": "Your agent writes a short spec, and the local engine draws it",
   "illustrative": false,
   "layout": "canvas",
@@ -24,16 +24,15 @@
     { "id": "notation", "zone": "engine", "col": 2, "row": 0, "h": 72, "label": "Notation and icons", "lines": ["ERD, BPMN, {{ICONS}} icons"], "icon": "tile/sparkles:purple", "kind": "purple" },
     { "id": "layout", "zone": "engine", "col": 2, "row": 1, "h": 72, "label": "Lay out and route", "lines": ["{{ENGINES}} layout engines"], "icon": "tile/network:purple", "kind": "purple", "badge": "4" },
     { "id": "check", "zone": "engine", "col": 2, "row": 2, "h": 72, "label": "Validate", "lines": ["Overlaps, clipped text"], "icon": "tile/badge_check:green", "kind": "success", "badge": "5" },
-    { "id": "img", "zone": "files", "col": 3, "row": 0, "h": 72, "label": "PNG, JPG, SVG", "lines": ["For Word and slides"], "icon": "doctype/image", "role": "external" },
+    { "id": "img", "zone": "files", "col": 3, "row": 0, "h": 72, "label": "PNG, JPG, SVG", "lines": ["When you ask"], "icon": "doctype/image", "role": "external" },
     { "id": "html", "zone": "files", "col": 3, "row": 1, "h": 72, "label": "diagram.html", "lines": ["Explore and edit"], "icon": "tile/globe:orange", "role": "external", "badge": "6" },
-    { "id": "drawio", "zone": "files", "col": 3, "row": 2, "h": 72, "label": "diagram.drawio", "lines": ["Edit in draw.io"], "icon": "tile/layers:orange", "role": "external", "badge": "6" }
+    { "id": "drawio", "zone": "files", "col": 3, "row": 2, "h": 72, "label": "diagram.drawio", "lines": ["When you ask"], "icon": "tile/layers:orange", "role": "external" }
   ],
   "links": [
     { "from": "ask", "to": "pick", "role": "main" },
     { "from": "pick", "to": "spec", "role": "main" },
     { "from": "spec", "to": "layout", "role": "main" },
     { "from": "layout", "to": "check", "role": "main" },
-    { "from": "check", "to": "drawio", "role": "main" },
     { "from": "check", "to": "html", "role": "main", "exit": "E", "entry": "W" },
     { "from": "meta", "to": "spec" },
     { "from": "notation", "to": "layout" },

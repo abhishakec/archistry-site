@@ -327,7 +327,7 @@
     function say(text) { clearTimeout(pause); live.textContent = ''; pause = setTimeout(function () { live.textContent = text; }, 150); }
     function render(tell) {
       var all = s.format === 'all', raster = s.format !== 'svg', can = s.format !== 'jpg', clear = can && s.clear, dk = s.theme === 'dark';
-      var p = ['archistry export diagram.drawio'];
+      var p = ['archistry export diagram.html'];
       p.push(all ? '--format png,jpg,svg' : '-o diagram.' + s.format);
       if (s.scale !== '2' && raster) p.push('--scale ' + s.scale);
       if (dk) p.push('--theme dark');

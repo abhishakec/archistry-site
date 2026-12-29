@@ -15,13 +15,13 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Salesforce Diagram Generator for AI Agents | Archistry</title>
-<meta name="description" content="Describe a Salesforce diagram in a sentence and get an editable draw.io file and an interactive HTML page. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
+<meta name="description" content="Describe a Salesforce diagram in a sentence and get an editable HTML page. Export to draw.io or PNG. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
 <meta name="theme-color" content="#f3edff">
 <link rel="canonical" href="https://archistry.dev/">
 <link rel="icon" type="image/svg+xml" href="brand/archistry-mark.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Salesforce Diagram Generator for AI Agents | Archistry">
-<meta property="og:description" content="Describe a Salesforce diagram in a sentence and get an editable draw.io file and an interactive HTML page. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
+<meta property="og:description" content="Describe a Salesforce diagram in a sentence and get an editable HTML page. Export to draw.io or PNG. {{TYPES}} types: ERD, architecture, Data Cloud, flows. Free, MIT.">
 <meta property="og:url" content="https://archistry.dev/">
 <meta property="og:image" content="https://archistry.dev/assets/share.png">
 <meta property="og:image:width" content="1200">
@@ -87,7 +87,7 @@
   <div class="wrap hero__in">
     <a class="pill" href="changelog.html"><b>New</b> Archistry {{VERSION}}: {{TYPES}} diagram types <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <h1 id="h-hero"><span class="nb">Architect-grade</span> Salesforce diagrams. <span class="muted">Drawn by your AI agent.</span></h1>
-    <p class="hero__lead">Describe it in a sentence. Get an interactive HTML page and an editable draw.io file.</p>
+    <p class="hero__lead">Describe it in a sentence. Get an interactive diagram.</p>
     <div class="hero__act">
       <a class="btn btn--primary btn--lg" href="#install">Install Archistry</a>
       <a class="btn btn--lg btn--frost" href="gallery.html">Browse {{TYPES}} diagrams <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -127,7 +127,7 @@
     </div>
     <div class="gets">
       <article class="get" data-c="lav"><span class="get__i" data-lottie="assets/icons/grid.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><h3>Draw {{TYPES}} diagram types</h3><p>From stakeholder maps to cutover plans, in Salesforce Architects notation.</p><span class="get__tag">{{TYPES}} types · {{ENGINES}} layout engines</span></article>
-      <article class="get" data-c="blue"><span class="get__i" data-lottie="assets/icons/edit.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></span><h3>Edit in draw.io or the browser</h3><p>Each diagram is two files that convert into each other without loss.</p><span class="get__tag">.drawio + .html</span></article>
+      <article class="get" data-c="blue"><span class="get__i" data-lottie="assets/icons/edit.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></span><h3>Edit in draw.io or the browser</h3><p>HTML is the default. Ask for a draw.io file and the two convert without loss.</p><span class="get__tag">.drawio + .html</span></article>
       <article class="get" data-c="mint"><span class="get__i" data-lottie="assets/icons/image.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="8.6" cy="8.6" r="1.6"/><path d="M5 19.5 15 10l5.5 5"/></svg></span><h3>Export PNG, JPG and SVG</h3><p>Images for Word, Confluence, Google Docs and slides.</p><span class="get__tag">1× to 4× print</span></article>
       <article class="get" data-c="peach"><span class="get__i" data-lottie="assets/icons/shield.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3 7.8-7.5 9.5-4.5-1.7-7.5-4.9-7.5-9.5V6z"/></svg></span><h3>Check every build</h3><p>Every drawing is measured before you get it, so a layout mistake shows up early.</p><span class="get__tag">Stops on overlap</span></article>
       <article class="get" data-c="yellow"><span class="get__i" data-lottie="assets/icons/database.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3"/></svg></span><h3>Start from your metadata</h3><p>Draft an ERD from SFDX, a mapping from CSV, a flow diagram from XML.</p><span class="get__tag">SFDX · CSV · XML</span></article>
@@ -326,7 +326,7 @@
       </div>
       <div class="xp__cmd">
         <div class="xp__cmdbar"><span id="xp-cmd-label">Export command</span><button class="copy" type="button" data-copy-from="#export-cmd"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span><span class="sr"> the export command</span></button></div>
-        <pre><span class="xp__p" aria-hidden="true">$ </span><code id="export-cmd">archistry export diagram.drawio -o diagram.png</code></pre>
+        <pre><span class="xp__p" aria-hidden="true">$ </span><code id="export-cmd">archistry export diagram.html -o diagram.png</code></pre>
         <p><code>archistry</code> is short for <code>node &lt;skill folder&gt;/scripts/archistry.mjs</code>. SVG needs only Node; PNG and JPG use the Chrome, Edge or Chromium on your machine.</p>
       </div>
       <p class="sr" role="status" id="export-live"></p>
@@ -344,14 +344,14 @@
     <div class="frame">
       <div class="win frame__win">
         <div class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__url"><svg aria-hidden="true"><use href="#i-lock2"/></svg>how-it-works.html<span class="how__by">· drawn by Archistry</span></span><a class="tool tool--main how__open" href="how-it-works.html" target="_blank" rel="noopener">Open live <span class="sr">, opens in a new tab</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <a class="how__view win__fit" href="how-it-works.html" target="_blank" rel="noopener" aria-label="Open the how-it-works diagram (opens in a new tab)" aria-describedby="how-alt">{{PIC how-it-works|Six steps in four areas. You make a request; the AI agent picks a type and writes a spec; the Archistry engine lays it out and validates it; you get an HTML page and a draw.io file, which convert into each other, and images. Your feedback becomes a lesson for the next spec}}</a>
-        <p class="sr" id="how-alt">Six steps in four areas. You make a request; the AI agent picks a type and writes a spec; the Archistry engine lays it out and validates it; you get an HTML page and a draw.io file, which convert into each other, and images. Your feedback becomes a lesson for the next spec.</p>
+        <a class="how__view win__fit" href="how-it-works.html" target="_blank" rel="noopener" aria-label="Open the how-it-works diagram (opens in a new tab)" aria-describedby="how-alt">{{PIC how-it-works|Six steps in four areas. You make a request; the AI agent picks a type and writes a spec; the Archistry engine lays it out and validates it; you get an HTML page, and a draw.io file or images when you ask. Your feedback becomes a lesson for the next spec}}</a>
+        <p class="sr" id="how-alt">Six steps in four areas. You make a request; the AI agent picks a type and writes a spec; the Archistry engine lays it out and validates it; you get an HTML page, and a draw.io file or images when you ask. Your feedback becomes a lesson for the next spec.</p>
       </div>
     </div>
     <div class="gets gets--how">
       <article class="get" data-c="violet"><span class="get__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.500" width="6" height="5" rx="1.200"/><rect x="3" y="15.500" width="6" height="5" rx="1.200"/><rect x="15" y="15.500" width="6" height="5" rx="1.200"/><path d="M12 8.500V12M6 15.500V12h12v3.500"/></svg></span><h3>Lay out the boxes</h3><p>{{ENGINES}} layout engines place every box on a grid and route each connector around the others.</p></article>
       <article class="get" data-c="mint"><span class="get__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8.300 12.300l2.600 2.600 4.900-5.300"/></svg></span><h3>Check the result</h3><p>Overlapping boxes stop the build. Lines through boxes, clipped labels and low contrast get a warning.</p></article>
-      <article class="get" data-c="peach"><span class="get__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 3.500H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13.500 3.500V9H19M9 13.500h6M9 16.800h4"/></svg></span><h3>Write the files</h3><p>The .drawio, the .html and any images you asked for, with the icons inside the file.</p></article>
+      <article class="get" data-c="peach"><span class="get__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.500 3.500H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9zM13.500 3.500V9H19M9 13.500h6M9 16.800h4"/></svg></span><h3>Write the files</h3><p>The .html, plus the .drawio or images you asked for, with the icons inside the file.</p></article>
     </div>
   </div>
 </section>
@@ -387,7 +387,7 @@
           <p>Name the type, the systems and who it is for.</p>
           <div class="cmd cmd--say"><div class="cmd__bar"><span>Ask your agent</span><button class="copy" type="button" data-copy-from="#ask-first"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span><span class="sr"> the first diagram request</span></button></div><p id="ask-first">{{ASK system-context}}</p></div>
           <a class="stp__get stp__get--pic" href="examples/system-context.html" target="_blank" rel="noopener"><span class="win win--sm"><span class="win__bar"><span>system-context.html</span><span class="stp__open">Open live <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></span><span class="win__view win__fit">{{PIC system-context|System context diagram of a partner portal: the partner company on the left, the portal in the middle and the Salesforce products it uses on the right}}</span></span><span class="sr">, opens in a new tab</span></a>
-          <p class="stp__out">You get an HTML page to edit in the browser and a .drawio file.</p>
+          <p class="stp__out">You get an interactive HTML diagram by default. For draw.io or a PNG, say so in your request.</p>
         </div></li>
       </ol>
       <div class="upd"><b>Update to a new release</b><code class="swap" id="cmd-update"></code><button class="copy" type="button" data-copy-from="#cmd-update"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span><span class="sr"> the update command</span></button><a class="link" href="changelog.html">See what changed <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
@@ -404,6 +404,7 @@
       <details><summary>Does it work without an AI agent?</summary><div>Yes. Run <code>archistry init solution-architecture -o arch.json</code> for a complete starter spec, edit it, then <code>archistry build arch.json --format drawio,html,png</code>.</div></details>
       <details><summary>Can it read my Salesforce metadata?</summary><div>Yes. <code>archistry erd-from-sfdx ./ -o erd.json --objects Account,Case</code> drafts a data model from an SFDX project. There are commands for mapping sheets and Flow files too.</div></details>
       <details><summary>Does my data leave my machine?</summary><div>The Archistry build runs in Node on your machine, and the HTML pages make no network requests. Lessons and reports are local files. What your AI agent sends to its own model is up to that agent.</div></details>
+      <details><summary>Which files do I get?</summary><div>One interactive HTML diagram by default. draw.io and image files (PNG, JPG, SVG) are made only when you ask for them, for example "give me a PNG too". You can also export them from the page at any time.</div></details>
       <details><summary>Can I put diagrams in PowerPoint or Confluence?</summary><div>Yes. Export a PNG or SVG. In PowerPoint, insert the SVG and choose Convert to Shape to get editable shapes. The .drawio file opens in the draw.io app for Confluence and Jira.</div></details>
       <details><summary>Can I use my company colours and another header?</summary><div>Yes. Put a <code>brand.json</code> beside your spec for colours and font. Set <code>"header"</code> to <code>"card"</code>, <code>"band"</code> or <code>"plain"</code>, or switch it in the editor.</div></details>
       <details><summary>Will it make things up?</summary><div>It uses what you give it and what your repository shows, and asks for the rest. Check names, owners and numbers before you share a diagram, as with any AI output.</div></details>
