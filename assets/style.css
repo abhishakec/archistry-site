@@ -148,7 +148,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
 
 /* the glass frame and the browser window */
 .glass { --gl: clamp(8px, 1.3vw, 18px); position: relative; width: 100%; padding: var(--gl); border: 1px solid var(--glass-line); border-radius: calc(var(--wr) + var(--gl) + 1px); background: linear-gradient(160deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 60%), var(--glass); box-shadow: 0 0 0 1px var(--glass-out), var(--win-shadow); backdrop-filter: blur(18px) saturate(1.3); }
-.hero .glass { margin-top: 38px; }
+.hero .glass { margin-top: calc(var(--top) + 25px); } /* the same gap as above the first line: --top plus the 25px between the menu text and the end of the header */
 [data-theme="dark"] .glass { background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 60%), var(--glass); }
 /* the browser window, the same everywhere. --in is the one inset: the first dot, the last button and the diagram's own card all stand on it.
    Visible controls are pills of 36px in a bar of 56px (32 in 48 in a small window); ::after gives them a hit area of 44px. */
@@ -176,7 +176,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
 .agents ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(28px, 3.6vw, 52px); } .agents li { display: inline-flex; align-items: center; gap: 11px; font-size: 1.0625rem; font-weight: 600; line-height: 28px; white-space: nowrap; }
 .agents img { width: 28px; height: 28px; } .agents img[src*="antigravity"] { width: 34px; height: 34px; margin: -3px; } [data-theme="dark"] .mono { filter: brightness(0) invert(1); }
 
-@media (max-width: 1199px) and (min-width: 701px) { .hero h1 { margin-top: 16px; font-size: clamp(2.5rem, 4.7vw, 3.25rem); } .hero__act { margin-top: 20px; } .hero .glass { margin-top: 30px; } }
+@media (max-width: 1199px) and (min-width: 701px) { .hero h1 { margin-top: 16px; font-size: clamp(2.5rem, 4.7vw, 3.25rem); } .hero__act { margin-top: 20px; } }
 
 /* sections */
 .sec { position: relative; padding: var(--sec) 0; } /* white and lavender in turn, a straight edge between them; only the hero runs softly into the agents strip and the overview */
@@ -537,6 +537,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
   .detail { --card-h: 0px; } .detail__view { --h: 460px; }
 
   .gets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gets--how { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero .glass { margin-top: calc(var(--top) + 18px); } /* no menu text here: measured from the logo */
   .nav__in { grid-template-columns: 1fr auto; } .menu-btn { display: inline-grid; }
   .nav__links { position: absolute; inset: var(--nav-h) 0 auto; display: none; flex-direction: column; gap: 0; padding: 8px 24px 20px; max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--lift); } .nav__links[data-open="true"] { display: flex; } .nav__links a { min-height: 54px; padding: 0 8px; font-size: 1.0625rem; }
   .lessons, .faqs, .cta { grid-template-columns: minmax(0, 1fr); } .faqs .sec__head { margin-bottom: 0; }
@@ -563,7 +564,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
   .feat__text h3 { font-size: 1.125rem; }
   .gets { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 14px; } .get { padding: 22px 20px; }
   .wrap { width: calc(100% - 40px); }
-  .nav__cta { display: none; } .hero__act { flex-direction: column; width: 100%; } .hero__act .btn { width: 100%; } .hero__act { gap: 10px; margin-top: 20px; } .hero h1 { margin-top: 16px; } .hero .glass { margin-top: 26px; } .hero .win__bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .nav__cta { display: none; } .hero__act { flex-direction: column; width: 100%; } .hero__act .btn { width: 100%; } .hero__act { gap: 10px; margin-top: 20px; } .hero h1 { margin-top: 16px; } .hero .win__bar { grid-template-columns: minmax(0, 1fr) auto; }
   .win { --in: 12px; } .win__bar { gap: 10px; } #hero-pause, .hero .win__ask, .frame .win__bar:has(.tool) .win__url { display: none; }
   /* on a phone the window shows the diagram's left part at a readable size */
   #hero-view, #edit-view { height: 340px; overflow: hidden; } #hero-view img, #edit-view img { width: 860px; margin: calc(var(--in) - 860px * var(--o) / var(--k)); }

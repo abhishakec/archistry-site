@@ -353,6 +353,18 @@ for (const f of PAGES) {
   fs.writeFileSync(path.join(out, f), html);
 }
 
+/* links to other sites open in a new tab, on every page, and say so to screen readers */
+const newTab = (html) => html.replace(/<a\b([^>]*\bhref="https?:\/\/(?!archistry\.dev)[^"]*"[^>]*)>([\s\S]*?)<\/a>/g, (all, attrs, inner) => {
+  if (/\btarget=/.test(attrs)) return all;
+  const named = /\baria-label="/.test(attrs);
+  return `<a${named ? attrs.replace(/\baria-label="([^"]*)"/, 'aria-label="$1 (opens in a new tab)"') : attrs} target="_blank" rel="noopener">${inner}${named ? '' : '<span class="sr"> (new tab)</span>'}</a>`;
+});
+for (const f of fs.readdirSync(out, { recursive: true }).map(String)) {
+  if (!f.endsWith('.html') || /^examples[\\/]/.test(f)) continue;
+  const file = path.join(out, f), html = fs.readFileSync(file, 'utf8'), done = newTab(html);
+  if (done !== html) fs.writeFileSync(file, done);
+}
+
 /* 6. every local file the pages name must exist */
 for (const f of [...PAGES, ...list.map((t) => `diagrams/${t.name}/index.html`)]) {
   for (const m of fs.readFileSync(path.join(out, f), 'utf8').matchAll(/\b(?:src|href|data-src|data-static|data-flow)="([^"#?:]+)(?:[#?][^"]*)?"/g)) {
