@@ -1,0 +1,46 @@
+{
+  "type": "data-flow",
+  "eyebrow": "Archistry",
+  "title": "One request, two editable files",
+  "subtitle": "Your agent writes a short spec, and the local engine draws it",
+  "illustrative": false,
+  "layout": "canvas",
+  "legendLabels": { "user": "You", "ai": "AI agent", "purple": "Archistry engine", "success": "Quality check", "external": "Your files" },
+  "lineLabels": { "main": "Main path, 1 to 6", "data": "Uses or converts", "dashed": "Lessons from fixes", "focal": false },
+  "columnGaps": { "0": 64, "1": 64, "2": 64 },
+  "zones": [
+    { "id": "you", "label": "You", "kind": "user" },
+    { "id": "agent", "label": "AI agent", "kind": "ai" },
+    { "id": "engine", "label": "Archistry engine", "kind": "purple" },
+    { "id": "files", "label": "Your files", "kind": "external" }
+  ],
+  "cards": [
+    { "id": "ask", "zone": "you", "col": 0, "row": 0, "h": 72, "label": "Plain request", "lines": ["Say what to draw"], "icon": "tile/message_square:navy", "role": "channel", "badge": "1" },
+    { "id": "meta", "zone": "you", "col": 0, "row": 1, "h": 72, "label": "Real inputs", "lines": ["SFDX, CSV, Flow XML"], "icon": "tile/file_text:navy", "role": "channel" },
+    { "id": "flag", "zone": "you", "col": 0, "row": 2, "h": 72, "label": "Your feedback", "lines": ["Flag what is wrong"], "icon": "tile/triangle_alert:navy", "role": "channel" },
+    { "id": "pick", "zone": "agent", "col": 1, "row": 0, "h": 72, "label": "Pick a type", "lines": ["1 of {{TYPES}}, by stage"], "icon": "tile/search:indigo", "kind": "ai", "badge": "2" },
+    { "id": "spec", "zone": "agent", "col": 1, "row": 1, "h": 72, "label": "Write the spec", "lines": ["Short JSON, no layout"], "icon": "tile/code:indigo", "kind": "ai", "badge": "3" },
+    { "id": "lesson", "zone": "agent", "col": 1, "row": 2, "h": 72, "label": "Keep a lesson", "lines": ["Read before each spec"], "icon": "tile/book_open:indigo", "kind": "ai" },
+    { "id": "notation", "zone": "engine", "col": 2, "row": 0, "h": 72, "label": "Notation and icons", "lines": ["ERD, BPMN, {{ICONS}} icons"], "icon": "tile/sparkles:purple", "kind": "purple" },
+    { "id": "layout", "zone": "engine", "col": 2, "row": 1, "h": 72, "label": "Lay out and route", "lines": ["{{ENGINES}} layout engines"], "icon": "tile/network:purple", "kind": "purple", "badge": "4" },
+    { "id": "check", "zone": "engine", "col": 2, "row": 2, "h": 72, "label": "Validate", "lines": ["Overlaps, clipped text"], "icon": "tile/badge_check:green", "kind": "success", "badge": "5" },
+    { "id": "img", "zone": "files", "col": 3, "row": 0, "h": 72, "label": "PNG, JPG, SVG", "lines": ["For Word and slides"], "icon": "doctype/image", "role": "external" },
+    { "id": "html", "zone": "files", "col": 3, "row": 1, "h": 72, "label": "diagram.html", "lines": ["Explore and edit"], "icon": "tile/globe:orange", "role": "external", "badge": "6" },
+    { "id": "drawio", "zone": "files", "col": 3, "row": 2, "h": 72, "label": "diagram.drawio", "lines": ["Edit in draw.io"], "icon": "tile/layers:orange", "role": "external", "badge": "6" }
+  ],
+  "links": [
+    { "from": "ask", "to": "pick", "role": "main" },
+    { "from": "pick", "to": "spec", "role": "main" },
+    { "from": "spec", "to": "layout", "role": "main" },
+    { "from": "layout", "to": "check", "role": "main" },
+    { "from": "check", "to": "drawio", "role": "main" },
+    { "from": "check", "to": "html", "role": "main", "exit": "E", "entry": "W" },
+    { "from": "meta", "to": "spec" },
+    { "from": "notation", "to": "layout" },
+    { "from": "drawio", "to": "html", "label": "Round trip" },
+    { "from": "html", "to": "img", "label": "Export" },
+    { "from": "flag", "to": "lesson", "role": "dashed" },
+    { "from": "check", "to": "lesson", "role": "dashed" },
+    { "from": "lesson", "to": "spec", "role": "dashed" }
+  ]
+}

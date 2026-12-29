@@ -1,29 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light" data-type="software">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Archistry</title>
+<meta name="description" content="This address has no page. All Archistry diagrams are in the gallery.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/brand/archistry-mark.svg">
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; font: 16px/1.55 system-ui, "Segoe UI", sans-serif; background: #f8f6fc; color: #1e1b3a; }
-  @media (prefers-color-scheme: dark) { body { background: #0e0c1f; color: #f1eeff; } a.b { background: #6f59da; } }
-  main { max-width: 440px; text-align: center; display: grid; gap: 14px; justify-items: center; }
-  img { width: 72px; height: 72px; }
-  h1 { margin: 0; font-size: 1.75rem; letter-spacing: -.02em; }
-  p { margin: 0; opacity: .8; }
-  a.b { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #5b47c9; color: #fff; font-weight: 600; text-decoration: none; }
-  a.b:hover { filter: brightness(1.1); }
-</style>
+<script>try { if (localStorage.getItem('archistry-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}</script>
+<link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<main>
-  <img src="/brand/archistry-mark.svg" alt="" width="72" height="72">
-  <h1>This page is not on the map</h1>
-  <p>The link may be old or mistyped. The diagrams are all on the home page.</p>
-  <a class="b" href="/">Go to the Archistry home page</a>
+<main class="hero lost">
+  <div class="hero__ground" aria-hidden="true"></div>
+  <div class="wrap hero__in">
+    <img src="/brand/archistry-mark.svg" alt="" width="72" height="72">
+    <h1>This page is not on the map</h1>
+    <p class="hero__lead">The link may be old or mistyped. All {{TYPES}} diagram types are in the gallery.</p>
+    <div class="hero__act"><a class="btn btn--primary btn--lg" href="/gallery.html">Open the gallery</a><a class="link link--lg" href="/">Go to the home page</a></div>
+  </div>
 </main>
 </body>
 </html>

@@ -5,7 +5,7 @@ The guide and live demo for **[Archistry](https://github.com/abhishakec/archistr
 **Live site:** https://archistry.dev/
 
 This is a separate repository on purpose: installing the skill (`git clone .../archistry`) never downloads the website.
-The site reads the skill's real output (examples, previews, logo) from the skill repo when it builds, so nothing is copied or kept in sync by hand.
+When it builds, the site takes the example specs from the skill repo and draws all 50 diagram types with the skill itself, in light and dark, so the pictures always match the live pages.
 
 ## Build and preview
 
@@ -16,30 +16,44 @@ git clone https://github.com/abhishakec/archistry.git skill        # the skill r
 node scripts/build.mjs --skill skill --serve                       # builds _site/ and serves http://127.0.0.1:4173/
 ```
 
-`--skill` also accepts any other path to a clone of the skill repo (or set `ARCHISTRY_SKILL`).
+`--skill` also accepts any other path to a clone of the skill repo (or set `ARCHISTRY_SKILL`). The build asks GitHub for the releases; without a connection, pass a saved `releases.json` with `--releases <file>`.
 
 ## Publish
 
 GitHub Pages is set to **GitHub Actions** as its source. `.github/workflows/pages.yml` checks out this repo and the skill repo, runs `node scripts/build.mjs --skill skill`, and deploys `_site/`.
-It runs on every push to `main`, every Monday (to pick up new examples) and on demand from the Actions tab.
+It runs on every push to `main`, every 6 hours (to pick up new examples and releases) and on demand from the Actions tab.
 
 ## What is here
 
 | Path | What |
 |---|---|
-| `index.html`, `404.html` | The page (one section per screen, plain HTML) |
-| `assets/` | `style.css`, `app.js`, file-type icons, and three real exports of an example diagram (light, dark, transparent) |
-| `img/sm/` | 800px copies of the diagram previews for phones (`node scripts/small-images.mjs --skill skill` rebuilds them) |
-| `scripts/build.mjs` | Assembles `_site/` from this repo plus the skill repo |
+| `index.html`, `gallery.html`, `changelog.html`, `404.html` | The pages. `{{TYPES}}`, `{{ENGINES}}`, `{{VERSION}}` and `{{PIC name\|alt}}` are filled in by the build |
+| `assets/` | `style.css`, `app.js`, `changelog.js`, agent logos and `share.png` (the picture shown when a link is shared) |
+| `parts/` | The footer, one for all pages |
+| `specs/` | The spec of the "how it works" diagram |
+| `img/previews/` | PNG previews, and `source.json` with a hash of the drawing each one came from |
+| `img/cards/` | Small WebP pictures for the gallery cards, light and dark, with the same kind of `source.json` |
+| `scripts/build.mjs` | Draws every diagram and assembles `_site/`. Stops when the gallery does not match the skill's types |
+| `scripts/previews.mjs` | Draws the PNG previews and the gallery cards (needs Edge, Chrome or Chromium) |
+
+Every diagram on the site uses the header card.
+
+## When an example changes in the skill
+
+The page pictures are SVG and need only Node. The PNG previews and the gallery cards need a browser, so they are kept in this repo. The build compares each one with the drawing it came from. If one is out of date, the build draws it again when it finds a browser, and otherwise stops with `BUILD FAILED`. To fix that, run the build on a computer with Edge or Chrome and commit `img/previews/` and `img/cards/`.
+
+When a diagram type is renamed or retired, add it to `RETIRED` in `scripts/build.mjs` so that old links keep working.
 
 Built with plain HTML, CSS and JavaScript: no framework, no build tooling beyond the Node script, works offline once loaded, light and dark themes, keyboard and reduced-motion friendly.
 
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Diagram examples, icons and logo come from the [skill repo](https://github.com/abhishakec/archistry) and keep its terms (see its `THIRD-PARTY-NOTICES.md`). Fonts: Sora, Inter and JetBrains Mono under the SIL Open Font License 1.1 (licence texts in this repo).
-Salesforce, Agentforce, Data Cloud and MuleSoft are trademarks of Salesforce, Inc.; this is an unofficial community project.
+Salesforce, Agentforce, Data Cloud and MuleSoft are trademarks of Salesforce, Inc. Google Antigravity and Gemini are trademarks of Google LLC. This is an unofficial community project.
 
 ## Third-party
 
-- Card icon animations (grid, edit, image, shield, database, lock): useanimations Lottie icons (MIT), `assets/icons/`.
-- GitHub icon animation: useanimations "github" Lottie (MIT), `assets/github.json`, played with lottie-web 5.12.2 light build (MIT), `assets/vendor/`.
+- Overview card icon animations (grid, edit, image, shield, database, lock): useAnimations Lottie icons (MIT), `assets/icons/`.
+- GitHub icon animation: useAnimations "github" Lottie (MIT), `assets/github.json`, played with lottie-web 5.12.2 light build (MIT), `assets/vendor/`.
+- Antigravity logo: the product symbol from the Google Antigravity press assets (https://antigravity.google/press), unchanged, `assets/icons/agents/antigravity.svg`.
+- Trailhead icon: from salesforce.com, as in the skill repo, unchanged, `assets/icons/trailhead.svg`. Trailhead is a trademark of Salesforce, Inc.
