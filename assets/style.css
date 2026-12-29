@@ -185,7 +185,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
 .sec__head { display: grid; gap: 14px; justify-items: start; margin-bottom: clamp(28px, 3.6vw, 48px); }
 .lede { max-width: 72ch; text-wrap: balance; color: var(--ink-2); font-size: 1.125rem; }
 /* one pastel per section and per project stage: --tb is the fill, --tk the words on it */
-:root { --lav: #f1dcff; --lav-k: #7a2a9e; --violet: #d3ccff; --violet-k: #3a2aa6; --blue: #d3e4ff; --blue-k: #234c96; --mint: #cdf1e4; --mint-k: #11624c; --peach: #ffe0cc; --peach-k: #934018; --yellow: #ffeebb; --yellow-k: #6f5000; --green: #dcf3cf; --green-k: #30631f; }
+:root { --lav: #f1dcff; --lav-k: #7a2a9e; --violet: #e0dbff; --violet-k: #3a2aa6; --blue: #d3e4ff; --blue-k: #234c96; --mint: #cdf1e4; --mint-k: #11624c; --peach: #ffe0cc; --peach-k: #934018; --yellow: #ffeebb; --yellow-k: #6f5000; --green: #dcf3cf; --green-k: #30631f; }
 [data-theme="dark"] { --lav: #e3b8fa; --lav-k: #3f0f57; --violet: #aba0ff; --violet-k: #1b1061; --blue: #a5c6ff; --blue-k: #0f2c5c; --mint: #8fe0c4; --mint-k: #06402f; --peach: #ffbf9b; --peach-k: #5c2408; --yellow: #ffde86; --yellow-k: #4a3500; --green: #b3e59c; --green-k: #1b4210; }
 [data-c="lav"], [data-s="Discover"] { --tb: var(--lav); --tk: var(--lav-k); } [data-c="violet"], [data-s="Agentforce"] { --tb: var(--violet); --tk: var(--violet-k); } [data-c="blue"], [data-s="Architect"] { --tb: var(--blue); --tk: var(--blue-k); } [data-c="mint"], [data-s="Design"] { --tb: var(--mint); --tk: var(--mint-k); }
 [data-c="peach"], [data-s="Build"] { --tb: var(--peach); --tk: var(--peach-k); } [data-c="yellow"], [data-s="Test"] { --tb: var(--yellow); --tk: var(--yellow-k); } [data-c="green"], [data-s="Release"] { --tb: var(--green); --tk: var(--green-k); }
