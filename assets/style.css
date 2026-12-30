@@ -257,12 +257,12 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
 .win--flat { border: 1px solid var(--line-2); box-shadow: var(--lift); }
 /* the card has one height for every type, so the page never jumps; the window takes what the words leave.
    --cw and --ch are the diagram without its empty margin (app.js):
-   it fills the width, or the height if it is squarer than the window. Much taller than wide: its top at full width, fading out. */
+   it fills the window from its top left corner and fades out where it is cut (data-cut, set in app.js) */
 .detail .frame, .detail .win { display: grid; } .detail .win { grid-template-rows: auto 1fr; }
 .detail__view { position: relative; display: grid; min-height: var(--h, 340px); place-items: center; overflow: hidden; container-type: size; background: var(--pane); }
-.detail__view img { --wide: calc((100cqw - 2 * var(--in)) / var(--cw)); --s: min(var(--wide), (100cqh - 2 * var(--in)) / var(--ch)); width: calc((var(--cw) + 50) * var(--s)); max-width: none; }
-.detail__view.is-tall { place-items: start center; } .detail__view.is-tall img { --s: var(--wide); margin-top: calc(var(--in) - 25 * var(--s)); }
-.detail__view.is-tall::after { content: ""; position: absolute; inset: auto 0 0; height: 110px; background: linear-gradient(to top, var(--pane) 8%, transparent); pointer-events: none; }
+.detail__view img { --wide: calc((100cqw - 2 * var(--in)) / var(--cw)); --high: calc((100cqh - 2 * var(--in)) / var(--ch)); --s: min(var(--wide), var(--high)); width: calc((var(--cw) + 50) * var(--s)); max-width: none; }
+.detail__view:is([data-cut=bottom], [data-cut=right]) { place-items: start; } .detail__view:is([data-cut=bottom], [data-cut=right]) img { --s: max(var(--wide), var(--high)); margin: calc(var(--in) - 25 * var(--s)) 0 0 calc(var(--in) - 25 * var(--s)); }
+.detail__view::after { --fade: 110px; position: absolute; pointer-events: none; } .detail__view[data-cut=bottom]::after { content: ""; inset: auto 0 0; height: var(--fade); background: linear-gradient(to top, var(--pane) 8%, transparent); } .detail__view[data-cut=right]::after { content: ""; inset: 0 0 0 auto; width: var(--fade); background: linear-gradient(to left, var(--pane) 8%, transparent); }
 .ask { display: flex; align-items: flex-end; gap: 14px; margin-top: 8px; } .ask__who { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--grad); color: #fff; } .ask__who svg { width: 22px; height: 22px; }
 .ask__say { flex: 1; min-width: 0; padding: 8px 10px 18px 22px; border-radius: 20px 20px 20px 5px; background: var(--soft); } .ask__top { display: flex; align-items: center; justify-content: space-between; } .ask__top small { color: var(--brand-ink); font-size: .8125rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; } .ask__say p { padding-right: 12px; color: var(--ink); font-size: 1.0625rem; } .ask__say p::before { content: "\201C"; } .ask__say p::after { content: "\201D"; }
 .detail__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
@@ -568,7 +568,7 @@ kbd { padding: .1em .5em; border: 1px solid var(--line-2); border-bottom-width: 
   .win { --in: 12px; } .win__bar { gap: 10px; } #hero-pause, .hero .win__ask, .frame .win__bar:has(.tool) .win__url { display: none; }
   /* on a phone the window shows the diagram's left part at a readable size */
   #hero-view, #edit-view { height: 340px; overflow: hidden; } #hero-view img, #edit-view img { width: 860px; margin: calc(var(--in) - 860px * var(--o) / var(--k)); }
-  .detail { padding: 18px 14px; } .detail__view { --h: 206px; } .detail__view.is-tall::after { height: 56px; } .ask { gap: 8px; } .ask__who { width: 36px; height: 36px; } .ask__say { padding-left: 16px; } .detail__act { width: 100%; } .detail__act .btn { flex: 1 1 100%; }
+  .detail { padding: 18px 14px; } .detail__view { --h: 206px; } .detail__view::after { --fade: 56px; } .ask { gap: 8px; } .ask__who { width: 36px; height: 36px; } .ask__say { padding-left: 16px; } .detail__act { width: 100%; } .detail__act .btn { flex: 1 1 100%; }
   .agents ul { gap: 20px 0; } .agents li { flex: 0 0 33.3%; flex-direction: column; gap: 8px; font-size: .9375rem; line-height: 1.4; } .win--term pre { padding: 16px; font-size: .8125rem; }
   .how__by { display: none; } .frame { border-radius: 20px; } .frame__win { border-width: 6px; border-radius: calc(var(--wr) + 6px); }
   .cta { padding: 32px 20px 20px; border-radius: 24px; } .cta::after { display: none; } .cta__cmd { flex-wrap: wrap; align-items: baseline; padding: 16px; } .cta__cmd code { font-size: .875rem; } .cta__cmd .copy { flex: 1 1 100%; justify-content: center; min-height: 44px; } .cta__star { flex-direction: column; align-items: stretch; }

@@ -230,6 +230,13 @@
       var k = 'style="--cw:' + (t.w - 50) + ';--ch:' + (t.h - 50) + '" width="' + t.w + '" height="' + t.h + '" loading="lazy" decoding="async" alt="' + esc(label(t.name)) + ' example. ' + esc(t.question) + '"';
       return '<img class="on-light" src="pics/' + t.name + '.svg" ' + k + '><img class="on-dark" src="pics/' + t.name + '-dark.svg" ' + k + '>';
     }
+    /* every diagram fills the window from its top left corner; the side that runs out is cut and fades. Shown whole: nearly the same shape, and the defect lifecycle, which is so long that a cut leaves only its start */
+    function fill() {
+      var t = byName[view.dataset.n], box = view.getBoundingClientRect(); if (!t || !box.width) return;
+      var pad = 2 * parseFloat(getComputedStyle(view).getPropertyValue('--in')) || 0, wide = (box.width - pad) / (t.w - 50), high = (box.height - pad) / (t.h - 50);
+      view.dataset.cut = t.name === 'defect-lifecycle' || Math.min(wide, high) / Math.max(wide, high) > .94 ? '' : wide > high ? 'bottom' : 'right';
+    }
+    if (window.ResizeObserver) new ResizeObserver(fill).observe(view); else addEventListener('resize', fill);
     function render() {
       var items = visible(), searching = !!q.value.trim();
       $$('.tab', stagesEl).forEach(function (b, i) { var on = !searching && b.dataset.s === st.stage; b.setAttribute('aria-selected', on); b.tabIndex = on || (searching && !i) ? 0 : -1; });
@@ -246,12 +253,12 @@
       var t = byName[st.name];
       if (view.dataset.n === t.name) return;
       view.dataset.n = t.name; view.innerHTML = picture(t);
-      view.classList.toggle('is-tall', t.w < t.h);
       view.href = $('#d-open').href = $('#d-live').href = 'examples/' + t.name + '.html';
       view.setAttribute('aria-label', 'Open the ' + label(t.name) + ' example (opens in a new tab)');
       $('#d-file').textContent = t.name + '.html'; $('#d-name').textContent = label(t.name); $('#d-q').textContent = t.question; $('#d-ask').textContent = t.ask;
       $('#d-drawio').href = 'examples/' + t.name + '.drawio'; $('#d-guide').href = 'diagrams/' + t.name + '/';
       var tag = $('#d-stage'); tag.textContent = tag.dataset.s = $('#d-frame').dataset.s = t.stage;
+      fill();
     }
     function pickStage(b) { q.value = ''; st.stage = b.dataset.s; st.name = ''; render(); typesEl.scrollTop = typesEl.scrollLeft = 0; }
     function pickType(b, focus) {

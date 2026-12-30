@@ -1,8 +1,8 @@
 {
-  "title": "Process Hierarchy Example: L0, L1 and L2 Processes",
-  "h1": "Process hierarchy: L0 to L2",
+  "title": "Business Process Hierarchy Example: L0, L1 and L2",
+  "h1": "Business process hierarchy: L0 to L2",
   "description": "A customer service process hierarchy from value chain to sub-processes, with owners and release scope marked for a Salesforce programme.",
-  "answer": "Before anyone draws process steps, a process hierarchy breaks a value chain (L0) into processes (L1) and sub-processes (L2). A Salesforce programme then has one numbered vocabulary for scope, ownership and workshop planning. It shows which detailed process maps are worth drawing.",
+  "answer": "Before anyone draws process steps, a business process hierarchy breaks a value chain (L0) into processes (L1) and sub-processes (L2). A Salesforce programme then has one numbered vocabulary for scope, ownership and workshop planning. It shows which detailed process maps are worth drawing.",
   "when": [
     "When agreeing release scope, because ticking sub-processes is more precise than saying service is in.",
     "Before booking workshops, so each L1 process has its own session, owner and list of people to invite.",
