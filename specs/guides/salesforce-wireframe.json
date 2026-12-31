@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Wireframe Examples: Screens and Notes",
   "h1": "Salesforce wireframe",
+  "lead": "Agree what goes where on each screen before you build.",
   "description": "A three screen Salesforce wireframe for escalating a case, with click paths and notes marking standard, configured and custom parts. Agree scope early.",
   "answer": "A Salesforce wireframe is a grey draft of each screen and the clicks between them. It names real objects, fields and buttons but leaves out colour and values, so a team can agree what belongs on the page and what must be built before anyone designs it.",
   "when": [

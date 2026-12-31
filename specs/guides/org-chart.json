@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Project Team Structure: Org Chart Example",
   "h1": "Salesforce project org chart",
+  "lead": "Show who reports to whom in the business or the project team.",
   "description": "An example team structure for a Salesforce rollout, with client and implementation partner roles side by side and the pairs who work together.",
   "answer": "Who reports to whom in a Salesforce delivery team? A project org chart answers that for both the client and the implementation partner, so people know who decides, who to escalate to and which person on the other side is their counterpart.",
   "when": [

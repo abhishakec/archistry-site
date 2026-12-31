@@ -1,6 +1,7 @@
 {
   "title": "Business Process Hierarchy Example: L0, L1 and L2",
   "h1": "Business process hierarchy: L0 to L2",
+  "lead": "Break the value chain into numbered processes and agree the scope.",
   "description": "A customer service process hierarchy from value chain to sub-processes, with owners and release scope marked for a Salesforce programme.",
   "answer": "Before anyone draws process steps, a business process hierarchy breaks a value chain (L0) into processes (L1) and sub-processes (L2). A Salesforce programme then has one numbered vocabulary for scope, ownership and workshop planning. It shows which detailed process maps are worth drawing.",
   "when": [

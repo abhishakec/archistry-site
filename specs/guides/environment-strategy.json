@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Environment Strategy Diagram and Sandboxes",
   "h1": "Salesforce sandbox and environment strategy",
+  "lead": "Show your orgs, your sandboxes and the path to production.",
   "description": "Plan your Salesforce orgs on one page: developer sandboxes, scratch orgs, SIT, UAT, staging, production and hotfix, with the gates between each stage.",
   "answer": "An environment strategy diagram lists the Salesforce orgs a project uses, what each is for and how changes move from one to the next until they reach production. It prevents two teams overwriting each other's work and shows where testing, training and approval happen.",
   "when": [

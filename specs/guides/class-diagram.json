@@ -1,6 +1,7 @@
 {
   "title": "Apex Class Diagram Example: Trigger Framework",
   "h1": "Apex class diagram",
+  "lead": "Show your Apex classes, their methods and what they depend on.",
   "description": "An Apex class diagram of a trigger handler, service layer, selector, Queueable job and mockable callout interface. Learn the arrows and what to leave out.",
   "answer": "An Apex class diagram shows the classes and interfaces in a piece of Salesforce code and how they depend on each other. It lets developers review the design, such as where logic sits and what can be mocked in tests, without opening every file.",
   "when": [

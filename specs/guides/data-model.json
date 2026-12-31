@@ -1,6 +1,7 @@
 {
   "title": "Salesforce ERD Example: Data Model Diagram for draw.io",
   "h1": "Salesforce data model diagram (ERD)",
+  "lead": "Show your objects, their key fields and how they relate.",
   "description": "A Salesforce ERD example with objects, key fields, lookups and master-detail relationships. See how to read it, what to include, and edit it free in draw.io.",
   "answer": "A Salesforce data model diagram, or ERD, shows the objects in a solution, the fields that matter and how the objects relate. It tells a reader which relationships are lookups and which are master-detail, because that choice decides deletion, sharing and roll-up summaries.",
   "when": [

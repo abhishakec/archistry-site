@@ -1,6 +1,7 @@
 {
   "title": "Discovery Workshop Mind Map for Salesforce Projects",
   "h1": "Salesforce discovery mind map",
+  "lead": "Put goals, people, pains and open questions on one page.",
   "description": "A field service discovery mind map covering context, objectives, stakeholders, current state, pain points, scope, constraints and open questions.",
   "answer": "Early Salesforce workshops produce scattered notes. A discovery mind map sorts them into a few branches around one programme, giving everyone a single page to correct while memories are fresh and showing which questions still have no answer.",
   "when": [

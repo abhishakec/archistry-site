@@ -1,6 +1,7 @@
 {
   "title": "Salesforce CI/CD Pipeline Diagram: Gates and Checks",
   "h1": "Salesforce CI/CD pipeline diagram",
+  "lead": "Follow a change from commit to production, gate by gate.",
   "description": "A worked Salesforce DevOps pipeline from user story to production, with static analysis, validation, peer review, UAT sign-off and the paths back.",
   "answer": "What happens between a commit and production? A Salesforce CI/CD pipeline diagram answers that: each automated step, each human approval and where a failed change goes next. Teams use it to agree on quality gates before anyone writes the pipeline configuration.",
   "when": [

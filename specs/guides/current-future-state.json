@@ -1,6 +1,7 @@
 {
   "title": "Current State vs Future State Diagram for Salesforce",
   "h1": "Current and future state diagram",
+  "lead": "Compare what runs today with what will replace it.",
   "description": "An as-is to to-be example for customer service: what to retire, what Service Cloud replaces, which systems stay and which needs are still open.",
   "answer": "A current and future state diagram puts today's systems beside the target design and draws what replaces what. It turns a vague move to Salesforce into a list of things to retire, keep, add or still decide, each of which someone can own.",
   "when": [

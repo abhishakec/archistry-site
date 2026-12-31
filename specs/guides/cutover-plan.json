@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Cutover Plan Example: Go-Live Weekend",
   "h1": "Salesforce cutover plan for go-live",
+  "lead": "Plan go-live hour by hour, with an owner for every step.",
   "description": "A Salesforce go-live weekend on one timeline: freeze, deploy, data load, reconciliation, smoke test, go or no-go and the last point to roll back.",
   "answer": "A cutover plan is the step-by-step schedule for switching to the new system. It shows what happens at each hour of go-live, who owns every step, what is paused and where the team can still turn back. It is the script everyone works from.",
   "when": [

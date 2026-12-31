@@ -192,6 +192,26 @@
     prev.hidden = next.hidden = n.hidden = false; paint(0);
   })();
 
+  /* ---------- a light picture first, then the drawing itself ---------- */
+  /* swaps the picture for the SVG once that is ready to paint, so nothing blinks; a newer wish wins */
+  function sharpen(img, src) {
+    if (img.dataset.want === src) return; img.dataset.want = src;
+    var next = new Image(); next.src = src;
+    (next.decode ? next.decode() : Promise.resolve()).then(function () { if (img.dataset.want !== src) return; $$('source', img.parentNode).forEach(function (x) { x.remove(); }); img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = src; }, function () { delete img.dataset.want; });
+  }
+
+  /* once the page has loaded and the browser is free */
+  function later(fn) {
+    function soon() { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 1500 }); else setTimeout(fn, 300); }
+    if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+  }
+
+  /* ---------- guide pages: the big diagram, in the theme in use ---------- */
+  if ($('.guide__win')) later(function () {
+    function show() { $$('.guide__win img').forEach(function (i) { if (i.offsetWidth) sharpen(i, i.dataset.svg); }); }
+    show(); document.addEventListener('themechange', show);
+  });
+
   /* ---------- hero: pause the moving connectors ---------- */
   (function pause() {
     var b = $('#hero-pause'); if (!b) return;
@@ -228,7 +248,7 @@
     }
     function picture(t) {
       var k = 'style="--cw:' + (t.w - 50) + ';--ch:' + (t.h - 50) + '" width="' + t.w + '" height="' + t.h + '" loading="lazy" decoding="async" alt="' + esc(label(t.name)) + ' example. ' + esc(t.question) + '"';
-      return '<img class="on-light" src="pics/' + t.name + '.svg" ' + k + '><img class="on-dark" src="pics/' + t.name + '-dark.svg" ' + k + '>';
+      return ['', '-dark'].map(function (x) { return '<img class="on-' + (x ? 'dark' : 'light') + '" src="cards/' + t.name + x + '@2x.webp" data-svg="pics/' + t.name + x + '.svg" ' + k + '>'; }).join('');
     }
     /* every diagram fills the window from its top left corner; the side that runs out is cut and fades. Shown whole: nearly the same shape, and the defect lifecycle, which is so long that a cut leaves only its start */
     function fill() {
@@ -253,6 +273,7 @@
       var t = byName[st.name];
       if (view.dataset.n === t.name) return;
       view.dataset.n = t.name; view.innerHTML = picture(t);
+      $$('img', view).forEach(function (i) { i.addEventListener('load', function () { sharpen(i, i.dataset.svg); }, { once: true }); });
       view.href = $('#d-open').href = $('#d-live').href = 'examples/' + t.name + '.html';
       view.setAttribute('aria-label', 'Open the ' + label(t.name) + ' example (opens in a new tab)');
       $('#d-file').textContent = t.name + '.html'; $('#d-name').textContent = label(t.name); $('#d-q').textContent = t.question; $('#d-ask').textContent = t.ask;

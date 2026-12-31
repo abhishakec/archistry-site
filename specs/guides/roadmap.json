@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Roadmap Example: Releases and Workstreams",
   "h1": "Salesforce implementation roadmap",
+  "lead": "Show what ships when, across every workstream.",
   "description": "A two-release Salesforce roadmap across Sales Cloud, Service Cloud, Data Cloud, Agentforce and change, showing dates, status and what depends on what.",
   "answer": "Use a Salesforce roadmap to show what will be delivered when, across releases and workstreams. It gives sponsors and teams one view of go-live dates, the order of the work and which outcomes depend on others, without the detail of a task plan.",
   "when": [

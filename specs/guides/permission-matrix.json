@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Permission Matrix Example by Persona",
   "h1": "Salesforce permission matrix example",
+  "lead": "See which persona can read, edit or delete each object.",
   "description": "A CRUD permission matrix for five personas across standard and custom service objects, using permission set groups. See how to read and check it.",
   "answer": "A Salesforce permission matrix sets out which persona can create, read, edit and delete each object. It turns access into a table that business owners can check, and gives admins a clear specification for permission sets and permission set groups.",
   "when": [

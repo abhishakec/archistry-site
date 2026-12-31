@@ -1,6 +1,7 @@
 {
   "title": "Data Flow Diagram Example: Salesforce Data Migration",
   "h1": "Salesforce data migration flow diagram",
+  "lead": "Show where data starts, where it changes and where it lands.",
   "description": "A legacy CRM migration data flow with staging, cleansing, Bulk API 2.0 upserts, a reject loop, reconciliation and cutover sign-off on one page.",
   "answer": "A Salesforce migration is safe only when you can say where every record came from and where it went. A data flow diagram shows that route, from legacy systems through staging and cleansing into the org, including how failures are corrected and totals checked.",
   "when": [

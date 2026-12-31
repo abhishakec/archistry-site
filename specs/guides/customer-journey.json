@@ -1,6 +1,7 @@
 {
   "title": "Customer Journey Map Example for Salesforce Teams",
   "h1": "Salesforce customer journey map",
+  "lead": "Follow what a customer does, thinks and feels at each stage.",
   "description": "A broadband fault journey map with actions, thoughts, feelings, pain points, owners and the Salesforce products that could fix each stage.",
   "answer": "Follow one person through one scenario, stage by stage, recording what they do, think and feel, and you have a customer journey map. It shows a Salesforce team where the experience breaks from the customer's side, which internal process maps tend to miss.",
   "when": [

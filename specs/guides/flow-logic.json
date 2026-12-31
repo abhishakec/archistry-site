@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Flow Diagram Example: Document Any Flow",
   "h1": "Salesforce Flow logic diagram",
+  "lead": "Explain what a Flow does, decision by decision.",
   "description": "Document a Salesforce Flow element by element. See a case escalation example with start conditions, a decision, fault paths and plain-English notes.",
   "answer": "A Flow logic diagram shows what one Salesforce Flow or Apex trigger does, element by element, from its start conditions to each end. It lets an admin or tester check the logic, the outcomes and the failure handling without opening every element in the builder.",
   "when": [

@@ -1,6 +1,7 @@
 {
   "title": "Salesforce OAuth 2.0 Web Server Flow Diagram Example",
   "h1": "Salesforce OAuth flow diagram with PKCE",
+  "lead": "Walk through sign-in and token exchange, step by step.",
   "description": "Step-by-step Salesforce OAuth web server flow with PKCE: authorise request, login and consent, code exchange, tokens, API call and the error branch.",
   "answer": "Who redirects whom, what does each request carry and when are tokens issued? A Salesforce OAuth flow diagram answers those questions step by step. The web server flow with PKCE suits a web app that signs users in and keeps a secret on its server.",
   "when": [

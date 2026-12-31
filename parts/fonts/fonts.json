@@ -1,0 +1,22 @@
+[
+ {
+  "of": "31656ddbb58d3979",
+  "file": "inter-latin-400-text.woff2",
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ «·»–—‘’“”•…→▸✓×"
+ },
+ {
+  "of": "a96e5ee7ab248008",
+  "file": "inter-latin-600-text.woff2",
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ «·»–—‘’“”•…→▸✓×"
+ },
+ {
+  "of": "4c2db33f3a870e33",
+  "file": "jetbrains-mono-latin-500-caps.woff2",
+  "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 &-/.,()+: "
+ },
+ {
+  "of": "4c2db33f3a870e33",
+  "file": "jetbrains-mono-latin-500-text.woff2",
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ «·»–—‘’“”•…→▸✓×"
+ }
+]

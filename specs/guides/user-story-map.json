@@ -1,6 +1,7 @@
 {
   "title": "User Story Map Example: Salesforce Field Service",
   "h1": "Salesforce user story map example",
+  "lead": "Lay out user stories by activity and by release.",
   "description": "A Field Service story map with five activities, three release slices and story points. See how to slice an MVP that still covers the whole working day.",
   "answer": "Can your first release take someone through a real piece of work from start to end? A user story map shows this by arranging stories under the activities people perform, in order, then slicing them into releases, which a flat backlog cannot do.",
   "when": [

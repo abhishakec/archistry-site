@@ -1,6 +1,7 @@
 {
   "title": "System Context Diagram Example for Salesforce",
   "h1": "Salesforce system context diagram",
+  "lead": "Show the people and systems around your solution.",
   "description": "A system context diagram of a partner portal on Experience Cloud, showing the people who use it, the clouds it depends on and what passes between them.",
   "answer": "Where does your solution stop and everyone else's begin? A system context diagram answers that by drawing the solution as one box, surrounded by the people who use it and the systems it depends on, with labelled lines for what passes between them.",
   "when": [

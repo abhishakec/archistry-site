@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Risk Matrix Example: 5x5 Project Heat Map",
   "h1": "Salesforce project risk matrix",
+  "lead": "See which risks are most likely and do the most damage.",
   "description": "A 5x5 risk heat map for a Salesforce go-live, with likelihood, impact, scores, owners and responses, and how to spot a severe risk with a low score.",
   "answer": "A risk matrix plots each project risk by how likely it is and how much damage it would do. The two ratings multiply into a score, which helps a steering group spend its time on the few risks that need action now rather than reading a long list.",
   "when": [

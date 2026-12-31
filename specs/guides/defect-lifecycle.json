@@ -1,6 +1,7 @@
 {
   "title": "Defect Lifecycle Diagram for Salesforce SIT and UAT",
   "h1": "Salesforce defect lifecycle diagram",
+  "lead": "Follow a defect from the first report to closed.",
   "description": "A clear defect lifecycle for Salesforce testing: new, triage, open, fixed, retest, closed, rejected and reopened, with advice on agreeing each status.",
   "answer": "In a defect lifecycle diagram, each box is a status a bug can hold and each arrow is the event that moves it. Agree it before SIT and UAT begin, and testers, developers and the test lead will know who has the next action on every defect.",
   "when": [

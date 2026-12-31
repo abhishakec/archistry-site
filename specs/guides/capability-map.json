@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Capability Map Example: Lead to Cash",
   "h1": "Salesforce business capability map",
+  "lead": "See which business capabilities are live, in scope or missing.",
   "description": "A lead to cash capability map with 25 capabilities marked live, in scope, planned or gap, each tied to the Salesforce or ERP system that delivers it.",
   "answer": "Use a capability map to list what a business needs to be able to do, grouped by area, with a status and a delivering system for each item. Capabilities change less often than processes or org structures, so they give a steady base for scoping a Salesforce programme.",
   "when": [

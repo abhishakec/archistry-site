@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Case Status Lifecycle Diagram Example",
   "h1": "Case status lifecycle diagram",
+  "lead": "Show each status of a record and what moves it to the next.",
   "description": "A Case state diagram from New to Closed, with waiting, escalation and reopening. Define allowed status changes before you write rules or build reports.",
   "answer": "A state lifecycle diagram shows every status a Salesforce record can hold and what moves it from one to the next. It settles arguments about picklist values and reopening, and gives admins and testers a clear list of allowed changes for cases, leads, orders or any custom object.",
   "when": [

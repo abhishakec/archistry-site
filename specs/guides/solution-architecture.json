@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Solution Architecture Diagram: Example",
   "h1": "Salesforce solution architecture diagram",
+  "lead": "Show the products and components in your solution.",
   "description": "A Service Cloud solution architecture example with channels, Agentforce, MuleSoft, SAP and Data Cloud. Learn what to draw and how to label each connection.",
   "answer": "A Salesforce solution architecture diagram shows which products and components make up one solution and how they work together. It puts channels, Salesforce products, integration and back-office systems on a single page, so sponsors, architects and developers can agree the scope before the build starts.",
   "when": [

@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Omni-Channel Routing Diagram Example",
   "h1": "Salesforce Omni-Channel routing diagram",
+  "lead": "Show how work travels from each channel to the right agent.",
   "description": "Map chat, WhatsApp, email and phone through an Omni-Channel flow to queues, skills and agents, with overflow. A worked Service Cloud routing example.",
   "answer": "An Omni-Channel routing diagram shows how each piece of work travels from a channel, through routing logic and queues, to a service rep who can handle it. It exposes capacity limits, skill gaps and what happens when nobody is free, before customers find out for you.",
   "when": [

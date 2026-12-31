@@ -1,6 +1,7 @@
 {
   "title": "Data Cloud Mapping Example: DLO to DMO Fields",
   "h1": "Data Cloud DLO to DMO mapping diagram",
+  "lead": "Trace every source field to its place in Data Cloud.",
   "description": "Field-level mapping from Contact and shop streams to the Individual and Contact Point Email DMOs, with keys, Party lookups and a LOWER formula.",
   "answer": "A Data Cloud mapping diagram traces each field from a source data stream into a data lake object (DLO) and on to a data model object (DMO) in Data Cloud, also called Data 360. It exposes missing keys and transformations before identity resolution depends on them.",
   "when": [

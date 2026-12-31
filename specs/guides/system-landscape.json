@@ -1,6 +1,7 @@
 {
   "title": "Salesforce System Landscape Diagram for Agentforce",
   "h1": "Salesforce system landscape diagram",
+  "lead": "Show every layer of your enterprise, from channels to context.",
   "description": "See an agentic enterprise landscape in layers: Slack, Agentforce, Customer 360, Data Cloud and the trust layer, with places for other vendors' tools.",
   "answer": "A Salesforce system landscape diagram shows the whole estate at a glance, arranged in layers for where people work, where agents act, where business runs and what data everyone shares. Leaders use it to agree direction and to see where other vendors' tools plug in.",
   "when": [

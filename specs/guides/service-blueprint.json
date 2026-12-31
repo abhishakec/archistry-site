@@ -1,6 +1,7 @@
 {
   "title": "Service Blueprint Example: Repair Visit in Salesforce",
   "h1": "Salesforce service blueprint",
+  "lead": "Show the teams and systems behind every customer step.",
   "description": "An appliance repair service blueprint with front stage, back stage, support processes, Salesforce systems, target times and fail points.",
   "answer": "A service blueprint lines up each customer action with the visible staff work, the hidden work and the systems that support it. It explains what happens behind the scenes to make a customer experience succeed or fail.",
   "when": [

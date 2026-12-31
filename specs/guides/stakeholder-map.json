@@ -1,6 +1,7 @@
 {
   "title": "Stakeholder Map Example for Salesforce Projects",
   "h1": "Salesforce stakeholder map example",
+  "lead": "See who has influence and interest, and how to engage them.",
   "description": "A power and interest grid for a Service Cloud programme, with ten stakeholders, their stance today and who keeps each contact. See how to build yours.",
   "answer": "Some people must shape a project, some only need updates and a few could stop the go-live. A stakeholder map tells them apart by placing each on a grid of influence against interest, so your Salesforce team can decide how to engage every group.",
   "when": [

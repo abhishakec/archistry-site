@@ -1,6 +1,7 @@
 {
   "title": "Salesforce RACI Matrix Example for Implementations",
   "h1": "Salesforce implementation RACI",
+  "lead": "Make clear who does the work, who decides and who is informed.",
   "description": "A RACI for a Service Cloud rollout across seven roles, from discovery to release, showing who does each activity and who signs it off.",
   "answer": "For each project activity, a RACI matrix names who is Responsible, Accountable, Consulted and Informed. It prevents two common failures on Salesforce projects: work that nobody does and decisions that several people think they own.",
   "when": [

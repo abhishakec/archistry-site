@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Test Strategy Template: Levels and Owners",
   "h1": "Salesforce test strategy example",
+  "lead": "Agree test levels, owners, environments and exit criteria.",
   "description": "A one-page Salesforce test strategy: unit, static analysis, SIT, agent, UAT, performance and regression, with owners, orgs, tools and exit criteria.",
   "answer": "A Salesforce test strategy sets out which levels of testing a release needs, who runs each one, in which org, with what tools and when it counts as finished. On one page, it stops teams assuming that someone else is covering integration, performance or regression.",
   "when": [

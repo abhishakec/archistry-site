@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Integration Sequence Diagram Example",
   "h1": "Salesforce integration sequence diagram",
+  "lead": "Show which system calls which, and in what order.",
   "description": "An order submission sequence with a synchronous credit check, a platform event hand-off to SAP through MuleSoft, replies and the declined branch.",
   "answer": "Which calls keep your user waiting, and where does a rejected request end up? A sequence diagram shows the messages between people and systems in the order they happen, from top to bottom, so both questions are settled before a Salesforce integration is built.",
   "when": [

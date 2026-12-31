@@ -1,6 +1,7 @@
 {
   "title": "Salesforce User Persona Examples for Service Cloud",
   "h1": "Salesforce persona map",
+  "lead": "Know your users: their goals, pains, tasks and channels.",
   "description": "Four contact centre personas side by side, with quotes, goals, pains, tasks, devices, what Salesforce must do and the release phase for each.",
   "answer": "A persona map compares the main types of user in one table: what each wants, what gets in the way, how they work and what the system must do for them. It keeps design choices tied to real working conditions.",
   "when": [

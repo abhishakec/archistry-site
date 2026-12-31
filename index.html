@@ -28,8 +28,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Archistry: a Service Cloud architecture diagram in a browser window on a purple ground">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="brand/fonts/sora-latin-700-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="brand/fonts/inter-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/sora-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   document.documentElement.classList.add('js');
   try { if (localStorage.getItem('archistry-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -62,7 +62,7 @@
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="#top" aria-label="Archistry, back to top"><img src="brand/archistry-mark.svg" alt="" width="32" height="32">Archistry</a>
+    <a class="brand" href="#top" aria-label="Archistry, back to top"><span class="mark" aria-hidden="true"><svg viewBox="34 44 188 180"><path class="mark__arch" pathLength="1" d="M66 190V150a62 62 0 0 1 124 0v40" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect class="mark__foot" x="42" y="168" width="48" height="48" rx="14" fill="#fff"/><rect class="mark__foot mark__foot--r" x="166" y="168" width="48" height="48" rx="14" fill="#fff"/><g class="mark__key"><rect x="104" y="64" width="48" height="48" rx="12" transform="rotate(45 128 88)" fill="#ffbd98" stroke="#fff" stroke-width="7"/></g></svg></span>Archistry</a>
     <nav class="nav__links" id="nav-links" aria-label="Main">
       <a href="#what">Overview</a>
       <a href="#featured">Featured</a>
@@ -136,7 +136,32 @@
   </div>
 </section>
 
-<section class="sec" id="featured" aria-labelledby="h-featured">
+<section class="sec" id="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="eyebrow" data-c="mint"><i></i>Why Archistry</span>
+      <h2 id="h-why">Archistry or a direct prompt?</h2>
+      <p class="lede">Get equal boxes, straight arrows and a checked layout every time.</p>
+    </div>
+    <div class="vsw"><span class="vs__glow" aria-hidden="true"></span><span class="vs__glass" aria-hidden="true"></span><table class="vs" role="table" aria-labelledby="h-why">
+      <thead role="rowgroup">
+        <tr role="row"><th scope="col" role="columnheader">What matters</th><th scope="col" role="columnheader"><span class="vs__say"><svg aria-hidden="true"><use href="#i-say"/></svg>Direct prompt</span></th><th scope="col" role="columnheader" class="vs__us"><span class="vs__logo"><span class="vs__mark" aria-hidden="true"><svg viewBox="34 44 188 180"><path d="M66 190V150a62 62 0 0 1 124 0v40" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect x="42" y="168" width="48" height="48" rx="14" fill="#fff"/><rect x="166" y="168" width="48" height="48" rx="14" fill="#fff"/><rect x="104" y="64" width="48" height="48" rx="12" transform="rotate(45 128 88)" fill="#ffbd98" stroke="#fff" stroke-width="7"/></svg></span>With Archistry</span></th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="lav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM15 4h5v5h-5zM15 14h5v6h-5zM4 16h7v4H4z"/></svg></span>Boxes and arrows</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>The model guesses sizes and positions</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>Equal boxes, straight arrows</b> from a layout engine</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.600-3 7.800-7.500 9.500-4.500-1.700-7.500-4.900-7.500-9.500V6z"/><path d="M8.800 12l2.300 2.300 4.200-4.600"/></svg></span>Checks</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>You find the layout mistakes yourself</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>11 checks on every build</b> for overlaps, text and contrast</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><path d="M7.500 12h.01M9.500 7.800h.01M14.500 7.800h.01"/></svg></span>Colours</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>Change with each prompt and model</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>Colours that suit Salesforce</b> in all {{TYPES}} types</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="peach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.500" cy="7.500" r="3.500"/><path d="M14 4h6v6h-6zM7.500 14l4 6h-8zM14 14h6v6h-6z"/></svg></span>Icons</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>Often plain boxes without icons</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>About 450 icons</b> for Salesforce, partners and more</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7v5H4zM13 14h7v5h-7zM7.500 10v6.500H13"/></svg></span>Salesforce notation</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>Depends on what the model remembers</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>Built in</b> for ERDs and BPMN swimlanes</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4L16 4l4 4L8 20z"/></svg></span>Small edits</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>Often one more prompt and more tokens</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>0 tokens</b> when you edit in the browser</span></span></td></tr>
+        <tr role="row"><th scope="row" role="rowheader"><span class="vs__f"><span class="get__i" data-c="violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.300-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.300 4l1.700-2M20 20v-5h-5"/></svg></span>Repeat mistakes</span></th><td role="cell"><span class="vs__who" aria-hidden="true">Direct prompt</span><span class="vs__t"><i class="vs__m" aria-hidden="true"></i><span>Easily forgotten in the next chat</span></span></td><td role="cell" class="vs__us"><span class="vs__who" aria-hidden="true">Archistry</span><span class="vs__t"><i class="vs__m" aria-hidden="true"><svg><use href="#i-check"/></svg></i><span><b>Lessons saved</b> in your project for the next build</span></span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="vs__end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800h.01"/></svg><span><b>Only need a quick sketch?</b> A direct prompt is enough if you will not share or update it.</span></p>
+  </div>
+</section>
+
+<section class="sec sec--tint" id="featured" aria-labelledby="h-featured">
   <span class="anchor" id="metadata"></span>
   <div class="wrap">
     <div class="sec__head">
@@ -177,7 +202,7 @@
   </div>
 </section>
 
-<section class="sec sec--tint" id="gallery" aria-labelledby="h-gallery">
+<section class="sec" id="gallery" aria-labelledby="h-gallery">
   <span class="anchor" id="try"></span>
   <div class="wrap">
     <div class="sec__head">
@@ -211,7 +236,7 @@
   </div>
 </section>
 
-<section class="sec" id="edit" aria-labelledby="h-edit">
+<section class="sec sec--tint" id="edit" aria-labelledby="h-edit">
   <div class="wrap">
     <div class="sec__head">
       <span class="eyebrow" data-c="peach"><i></i>Editing</span>

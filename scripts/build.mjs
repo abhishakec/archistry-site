@@ -18,6 +18,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { slimmer } from './slim-svg.mjs';
 
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(here, '_site');
@@ -153,20 +154,28 @@ console.log(`diagrams: ${types.length + 2} drawn in ${((Date.now() - t0) / 1000)
 
 /* 3. addresses of earlier releases: previews/<type>.png and the renamed types */
 // The PNGs are committed (img/previews, made by scripts/previews.mjs). The site itself only uses the SVGs above.
-// The WebP pictures of the gallery cards (img/cards) are made and checked the same way.
+// The WebP pictures of the gallery cards (img/cards) and those the main page and the guides show first (img/main) are made and checked the same way.
 const hash = (...files) => { const h = crypto.createHash('sha256'); for (const f of files) h.update(fs.readFileSync(path.join(pics, f))); return h.digest('hex').slice(0, 16); };
-const names = types.map((t) => t.name), CARD = ['', '@2x', '-dark', '-dark@2x'];
+const names = types.map((t) => t.name), CARD = ['', '@2x', '-dark', '-dark@2x'], MAIN = ['-1200', '-1800', '-dark-1200', '-dark-1800'], main = [...names, 'how-it-works'];
 const read = (d) => { const f = path.join(here, 'img', d, 'source.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}; };
 const has = (...p) => fs.existsSync(path.join(here, 'img', ...p));
 const stale = () => {
-  const png = read('previews'), card = read('cards');
-  return [...names, 'how-it-works'].filter((n) => png[n] !== hash(n + '.svg') || !has('previews', n + '.png')
-    || (n !== 'how-it-works' && (card[n] !== hash(n + '.svg', n + '-dark.svg') || CARD.some((x) => !has('cards', n + x + '.webp')))));
+  const png = read('previews'), card = read('cards'), first = read('main');
+  return main.filter((n) => png[n] !== hash(n + '.svg') || !has('previews', n + '.png')
+    || (n !== 'how-it-works' && (card[n] !== hash(n + '.svg', n + '-dark.svg') || CARD.some((x) => !has('cards', n + x + '.webp'))))
+    || first[n] !== hash(n + '.svg', n + '-dark.svg') || MAIN.some((x) => !has('main', n + x + '.webp')));
 };
 if (stale().length) {
   console.log(`previews: ${stale().length} picture(s) are older than their diagram, drawing them again`);
   try { execFileSync(process.execPath, [path.join(here, 'scripts', 'previews.mjs'), '--skill', skill, ...stale()], { stdio: 'inherit' }); } catch { /* checked next */ }
-  if (stale().length) die(`preview pictures missing or out of date: ${stale().join(', ')}. Run: node scripts/previews.mjs --skill <skill> (needs Chrome or Edge), then commit img/previews and img/cards.`);
+  if (stale().length) die(`preview pictures missing or out of date: ${stale().join(', ')}. Run: node scripts/previews.mjs --skill <skill> (needs Chrome or Edge), then commit img/previews, img/cards and img/main.`);
+}
+for (const n of main) for (const x of MAIN) fs.copyFileSync(path.join(here, 'img', 'main', n + x + '.webp'), path.join(dir('main'), n + x + '.webp'));
+// from here on the pictures carry small fonts. Not before: the hashes above are of the drawings as the skill makes them
+const slim = slimmer(path.join(here, 'parts', 'fonts'));
+for (const d of [pics, hero]) for (const f of fs.readdirSync(d).filter((n) => n.endsWith('.svg'))) {
+  const r = slim(fs.readFileSync(path.join(d, f), 'utf8')); fs.writeFileSync(path.join(d, f), r.svg);
+  if (r.kept.length) console.log(`warning: ${f} keeps the whole font (${r.kept.join(', ')}): a character is missing in parts/fonts, see scripts/small-fonts.py`);
 }
 for (const n of names) for (const x of CARD) fs.copyFileSync(path.join(here, 'img', 'cards', n + x + '.webp'), path.join(dir('cards'), n + x + '.webp'));
 copyDir(path.join(here, 'img', 'previews'), dir('previews'), (n) => n.endsWith('.png') && n !== 'how-it-works.png');
@@ -233,23 +242,24 @@ const guides = Object.fromEntries(list.map((t) => {
   const f = path.join(here, 'specs', 'guides', t.name + '.json');
   if (!fs.existsSync(f)) die(`no guide for "${t.name}": write specs/guides/${t.name}.json (copy the shape of data-model.json)`);
   const g = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!g.lead || g.lead.length > 72) die(`specs/guides/${t.name}.json needs a "lead" of at most 72 characters: the one line under the title`);
   for (const r of g.related) if (!list.some((x) => x.name === r)) die(`the guide "${t.name}" names "${r}" as related, which is not a type`);
   return [t.name, { updated: DATE, ...g }];
 }));
 /* a page two folders down: every local address starts from the root of the site */
-const deeper = (html) => html.replace(/\b(href|src|data-src|data-lottie)="(?!https?:|#|\/|mailto:|data:)(?:\.\/)?([^"]*)"/g, '$1="../../$2"').replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.split(/,\s*/).map((x) => '../../' + x).join(', ')}"`);
+const deeper = (html) => html.replace(/\b(href|src|data-src|data-svg|data-lottie)="(?!https?:|#|\/|mailto:|data:)(?:\.\/)?([^"]*)"/g, '$1="../../$2"').replace(/\bsrcset="([^"]*)"/g, (_, v) => `srcset="${v.split(/,\s*/).map((x) => '../../' + x).join(', ')}"`);
 const footer = fs.readFileSync(path.join(here, 'parts', 'footer.html'), 'utf8');
 const guidePage = fs.readFileSync(path.join(here, 'parts', 'diagram.html'), 'utf8').replace('{{FOOTER}}', () => footer).replaceAll('{{HOME}}', './').replaceAll('{{TRAILHEAD}}', trailhead).replaceAll('{{TYPES}}', types.length);
 const pngSize = (file) => { const b = fs.readFileSync(file); return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) }; };
 for (const t of list) {
   const g = guides[t.name], url = `${SITE}diagrams/${t.name}/`, png = pngSize(path.join(here, 'img', 'previews', t.name + '.png')), alt = `${g.h1}: example drawn with Archistry`;
   const pairs = (a) => a.map(([k, v]) => `<div><dt>${escAttr(k)}</dt><dd>${escAttr(v)}</dd></div>`).join('');
-  const pic = (x) => `<img class="on-${x ? 'dark' : 'light'}" src="pics/${t.name}${x}.svg" width="${t.w}" height="${t.h}" style="--ar:${(t.w / t.h).toFixed(4)};--w:${t.w}px" alt="${escAttr(alt)}" decoding="async"${x ? ' loading="lazy"' : ' fetchpriority="high"'}>`;
+  const pic = (x) => `<picture><source media="(min-width: 701px)" srcset="main/${t.name}${x}-1200.webp 1x, main/${t.name}${x}-1800.webp 1.5x"><img class="on-${x ? 'dark' : 'light'}" src="main/${t.name}${x}-1200.webp" data-svg="pics/${t.name}${x}.svg" width="${t.w}" height="${t.h}" style="--ar:${(t.w / t.h).toFixed(4)};--w:${t.w}px" alt="${escAttr(alt)}" decoding="async"${x ? ' loading="lazy"' : ' fetchpriority="high"'}></picture>`;
   const ld = json({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'TechArticle', headline: g.h1, description: g.description, url, mainEntityOfPage: url, inLanguage: 'en', dateModified: g.updated, datePublished: DATE, image: { '@type': 'ImageObject', url: `${SITE}previews/${t.name}.png`, width: png.w, height: png.h }, author: { '@id': SITE + '#org' }, publisher: org, about: t.label },
     { '@type': 'BreadcrumbList', itemListElement: [['Home', SITE], ['Diagrams', SITE + 'gallery.html'], [t.label, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ] });
-  const v = { ...Object.fromEntries(['title', 'description', 'h1', 'answer', 'read', 'updated'].map((k) => [k, escAttr(g[k])])), name: t.name, label: t.label, stage: t.stage, stageid: t.stage.toLowerCase(), ask: escAttr(t.ask), alt: escAttr(alt), ogw: png.w, ogh: png.h, ld,
+  const v = { ...Object.fromEntries(['title', 'description', 'h1', 'lead', 'answer', 'read', 'updated'].map((k) => [k, escAttr(g[k])])), name: t.name, label: t.label, stage: t.stage, stageid: t.stage.toLowerCase(), ask: escAttr(t.ask), alt: escAttr(alt), ogw: png.w, ogh: png.h, ld,
     picture: pic('') + pic('-dark'), when: g.when.map((x) => `<li>${escAttr(x)}</li>`).join(''), include: pairs(g.include), mistakes: pairs(g.mistakes),
     faq: g.faq.map(([q, a]) => `<h3>${escAttr(q)}</h3><p>${escAttr(a)}</p>`).join(''), related: g.related.map((r) => card(list.find((x) => x.name === r))).join('\n'),
     updatedtext: new Date(g.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) };
@@ -342,8 +352,8 @@ for (const f of PAGES) {
   html = html.replace(/\{\{PIC ([\w-]+)\|([^}]*)\}\}/g, (_, name, alt) => {
     const file = path.join(pics, name + '.svg');
     if (!fs.existsSync(file)) die(`${f} shows "${name}", which was not drawn`);
-    const { w, h } = svgSize(file), a = `width="${w}" height="${h}" alt="${escAttr(alt)}" loading="lazy" decoding="async" ${fit(w)}`;
-    return `<img class="on-light" src="pics/${name}.svg" ${a}><img class="on-dark" src="pics/${name}-dark.svg" ${a}>`;
+    const { w, h } = svgSize(file), a = `width="${w}" height="${h}" alt="${escAttr(alt)}" loading="lazy" decoding="async" sizes="auto, (max-width: 700px) 92vw, 820px" ${fit(w)}`, set = (x) => `src="main/${name}${x}-1200.webp" srcset="main/${name}${x}-1200.webp 1200w, main/${name}${x}-1800.webp 1800w"`;
+    return `<img class="on-light" ${set('')} ${a}><img class="on-dark" ${set('-dark')} ${a}>`;
   }).replace(/\{\{(ASK|STAGE) ([\w-]+)\}\}/g, (_, key, name) => {
     const t = list.find((x) => x.name === name); if (!t) die(`${f} names the type "${name}", which the skill does not have`);
     return escAttr(key === 'ASK' ? t.ask : t.stage);

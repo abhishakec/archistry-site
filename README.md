@@ -31,19 +31,23 @@ It runs on every push to `main`, every 6 hours (to pick up new examples and rele
 | `assets/` | `style.css`, `app.js`, `changelog.js`, agent logos and `share.png` (the picture shown when a link is shared) |
 | `parts/` | The footer, one for all pages |
 | `specs/` | The spec of the "how it works" diagram |
-| `specs/guides/` | The text of the guide page of each diagram type, one JSON file per type. The build stops when a type has none. Set `updated` (yyyy-mm-dd) when you change a guide |
+| `specs/guides/` | The text of the guide page of each diagram type, one JSON file per type. The build stops when a type has none. `lead` is the one line under the title, 72 characters at most. Set `updated` (yyyy-mm-dd) when you change a guide |
 | `parts/diagram.html` | The template of the guide pages, `/diagrams/<type>/` |
 | `img/previews/` | PNG previews, and `source.json` with a hash of the drawing each one came from |
 | `img/cards/` | Small WebP pictures for the gallery cards, light and dark, with the same kind of `source.json` |
 | `<32 characters>.txt` | The IndexNow key. It is public by design: it tells Bing and others that the deploy may announce pages |
 | `scripts/build.mjs` | Draws every diagram and assembles `_site/`. Also writes `sitemap.xml`, `llms.txt`, `llms-full.txt` and a Markdown copy of each guide. Stops when the gallery does not match the skill's types |
-| `scripts/previews.mjs` | Draws the PNG previews and the gallery cards (needs Edge, Chrome or Chromium) |
+| `img/main/` | The WebP pictures the main page and the guide pages show first, light and dark, with the same kind of `source.json` |
+| `parts/fonts/`, `assets/fonts/` | Small fonts: inside the diagram pictures, and for the pages |
+| `scripts/previews.mjs` | Draws the PNG previews, the gallery cards and the first pictures (needs Edge, Chrome or Chromium) |
+| `scripts/slim-svg.mjs` | Swaps the whole fonts inside every diagram SVG for small ones: about 130 KB becomes about 40 KB |
+| `scripts/small-fonts.py` | Makes the small fonts. Only needed when the fonts of the skill change |
 
 Every diagram on the site uses the header card.
 
 ## When an example changes in the skill
 
-The page pictures are SVG and need only Node. The PNG previews and the gallery cards need a browser, so they are kept in this repo. The build compares each one with the drawing it came from. If one is out of date, the build draws it again when it finds a browser, and otherwise stops with `BUILD FAILED`. To fix that, run the build on a computer with Edge or Chrome and commit `img/previews/` and `img/cards/`.
+The page pictures are SVG and need only Node. The PNG previews and the gallery cards need a browser, so they are kept in this repo. The build compares each one with the drawing it came from. If one is out of date, the build draws it again when it finds a browser, and otherwise stops with `BUILD FAILED`. To fix that, run the build on a computer with Edge or Chrome and commit `img/previews/`, `img/cards/` and `img/main/`.
 
 When a diagram type is renamed or retired, add it to `RETIRED` in `scripts/build.mjs` so that old links keep working.
 

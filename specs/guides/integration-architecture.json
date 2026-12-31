@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Integration Architecture Diagram Example",
   "h1": "Salesforce integration architecture diagram",
+  "lead": "Show every interface, its pattern, its protocol and its timing.",
   "description": "An order-to-cash integration diagram with Order Management, MuleSoft, SAP, billing, tax and payments, plus security, monitoring and status returns.",
   "answer": "An integration architecture diagram lists every interface between Salesforce and other systems, showing direction, style and purpose. It tells developers what to build and support teams where a failure can occur, so it needs more than boxes joined by unlabelled lines.",
   "when": [

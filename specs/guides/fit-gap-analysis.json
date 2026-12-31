@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Fit-Gap Analysis Example for Service Cloud",
   "h1": "Salesforce fit-gap analysis",
+  "lead": "Sort every requirement into standard, config, custom or gap.",
   "description": "A Service Cloud fit-gap table with priority, fit, approach and effort for each requirement. Learn how to separate configuration, custom work and gaps.",
   "answer": "Every requirement in a fit-gap analysis gets a verdict: standard, configuration, custom code, partner package or gap. The table shows where the cost and risk of a Salesforce solution sit while the scope can still change.",
   "when": [

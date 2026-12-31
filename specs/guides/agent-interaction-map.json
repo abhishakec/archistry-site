@@ -1,6 +1,7 @@
 {
   "title": "Agentforce Agent Interaction Map: Design Example",
   "h1": "Agentforce agent interaction map",
+  "lead": "See your whole Agentforce agent on one page.",
   "description": "Plan a whole Agentforce agent on one page: channels, subagents, actions, grounding data, guardrails and escalation, with a retail service example.",
   "answer": "An agent interaction map shows an entire AI agent on one page: who talks to it, through which channels, which subagent handles each request, what actions it may run, what data grounds it and when a person takes over. It is the design view to agree before building.",
   "when": [

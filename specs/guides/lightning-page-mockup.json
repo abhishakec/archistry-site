@@ -1,6 +1,7 @@
 {
   "title": "Lightning Page Mockup: Clickable Service Console",
   "h1": "Lightning page mockup",
+  "lead": "Let users click through the page before anyone builds it.",
   "description": "A clickable Service Console mockup with case tabs, path, feed, milestones and Knowledge. Show users the page and get feedback before you configure it.",
   "answer": "A Lightning page mockup is a realistic picture of a Salesforce page as users will see it, made before anything is configured. A clickable one lets service reps or sellers try tabs, buttons and record switching, so they correct the design while changes are still cheap.",
   "when": [

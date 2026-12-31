@@ -1,6 +1,7 @@
 {
   "title": "Value vs Effort Prioritization Matrix for Salesforce",
   "h1": "Salesforce prioritization matrix",
+  "lead": "Find the work that gives the most value for the least effort.",
   "description": "A scored Salesforce backlog on a value against effort grid, sorted into quick wins, strategic bets, fill-ins and items to reconsider.",
   "answer": "A prioritization matrix places backlog items on two scales, usually business value and delivery effort. The four quadrants that result tell a product owner what to build first, what to plan carefully and what to question.",
   "when": [

@@ -1,6 +1,7 @@
 {
   "title": "Value Stream Map Example: Salesforce Case Handling",
   "h1": "Value stream map for Service Cloud cases",
+  "lead": "Find where the time goes, from the first step to the last.",
   "description": "A case value stream with work time, waiting time, rework and the bottleneck, plus the Salesforce change that could improve each of the seven steps.",
   "answer": "Most of the time a case takes is often spent waiting in a queue between teams. A value stream map exposes this by following one record from request to result and showing, step by step, how long it is worked on and how long it sits.",
   "when": [

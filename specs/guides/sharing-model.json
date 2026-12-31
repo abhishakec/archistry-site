@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Sharing Model Diagram: OWD to Restrictions",
   "h1": "Salesforce sharing model diagram",
+  "lead": "Show how record access opens up, layer by layer.",
   "description": "A layered Salesforce sharing model example, from permissions and org-wide defaults to sharing rules and restriction rules. See what to show in each layer.",
   "answer": "A Salesforce sharing model diagram shows, layer by layer, how users come to see records. It starts with object permissions and organisation-wide defaults, then adds the role hierarchy, sharing rules, teams and manual sharing. It helps a team explain why one person sees a record and another does not.",
   "when": [

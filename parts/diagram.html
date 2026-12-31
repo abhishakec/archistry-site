@@ -19,10 +19,10 @@
 <meta property="og:image:height" content="{{G ogh}}">
 <meta property="og:image:alt" content="{{G alt}}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="brand/fonts/sora-latin-700-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="brand/fonts/inter-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="brand/fonts/inter-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="brand/fonts/jetbrains-mono-latin-500-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/sora-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   document.documentElement.classList.add('js');
   try { if (localStorage.getItem('archistry-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
@@ -33,6 +33,7 @@
 </head>
 <body class="page-guide" id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-say" viewBox="0 0 24 24"><path d="M12 4c5 0 8.500 3 8.500 7s-3.500 7-8.500 7c-.8 0-1.600-.1-2.300-.2L5.500 20.500v-4.300C4.200 15 3.500 13.100 3.500 11c0-4 3.500-7 8.500-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.500 11h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></g></symbol>
@@ -46,7 +47,7 @@
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="./" aria-label="Archistry, home"><img src="brand/archistry-mark.svg" alt="" width="32" height="32">Archistry</a>
+    <a class="brand" href="./" aria-label="Archistry, home"><span class="mark" aria-hidden="true"><svg viewBox="34 44 188 180"><path class="mark__arch" pathLength="1" d="M66 190V150a62 62 0 0 1 124 0v40" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect class="mark__foot" x="42" y="168" width="48" height="48" rx="14" fill="#fff"/><rect class="mark__foot mark__foot--r" x="166" y="168" width="48" height="48" rx="14" fill="#fff"/><g class="mark__key"><rect x="104" y="64" width="48" height="48" rx="12" transform="rotate(45 128 88)" fill="#ffbd98" stroke="#fff" stroke-width="7"/></g></svg></span>Archistry</a>
     <nav class="nav__links" id="nav-links" aria-label="Main">
       <a href="./#what">Overview</a>
       <a href="./#featured">Featured</a>
@@ -65,18 +66,19 @@
 </header>
 
 <main id="main">
-  <header class="clog__head guide__head">
+  <header class="clog__head guide__head" data-s="{{G stage}}">
     <div class="hero__ground" aria-hidden="true"></div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="gallery.html">Diagrams</a></li><li><a href="gallery.html#{{G stageid}}">{{G stage}}</a></li><li aria-current="page">{{G label}}</li></ol></nav>
       <h1>{{G h1}}</h1>
-      <p class="guide__answer">{{G answer}}</p>
+      <p class="guide__lead">{{G lead}}</p>
       <div class="guide__act"><a class="btn btn--primary" href="examples/{{G name}}.html" target="_blank" rel="noopener">Open the live example<span class="sr"> (new tab)</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn" href="examples/{{G name}}.drawio" download><svg aria-hidden="true"><use href="#i-down"/></svg> Download for draw.io</a></div>
     </div>
   </header>
-  <div class="guide__pic"><div class="wrap"><div class="frame tone" data-s="{{G stage}}"><a class="win frame__win guide__win" href="examples/{{G name}}.html" target="_blank" rel="noopener" aria-label="Open the {{G label}} example (new tab)">{{G picture}}</a></div></div></div>
+  <div class="guide__pic"><div class="wrap"><div class="frame tone" data-s="{{G stage}}"><a class="win frame__win guide__win" href="examples/{{G name}}.html" target="_blank" rel="noopener" aria-label="Open the {{G label}} example (new tab)"><span class="win__bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__ask"><svg aria-hidden="true"><use href="#i-say"/></svg><span class="win__say">{{G ask}}</span></span></span><span class="guide__view">{{G picture}}</span></a></div></div></div>
   <div class="guide"><div class="wrap guide__in">
     <article class="guide__text">
+      <section><h2>What it is</h2><p>{{G answer}}</p></section>
       <section><h2>When to use it</h2><ul class="guide__when">{{G when}}</ul></section>
       <section><h2>What to include</h2><dl class="guide__dl">{{G include}}</dl></section>
       <section><h2>How to read this example</h2><p>{{G read}}</p></section>

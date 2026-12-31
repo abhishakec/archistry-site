@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Territory Model Example and Diagram",
   "h1": "Salesforce territory model diagram",
+  "lead": "Show territories, their owners and the rules that assign accounts.",
   "description": "A Sales Territories hierarchy example with regions, segments, assignment rules, account counts and forecast owners. Check it before you activate it.",
   "answer": "A Salesforce territory model diagram shows the territory hierarchy in Sales Territories, still widely searched as Enterprise Territory Management. Each box states which accounts belong there and who owns the number, so sales operations can spot gaps and overlaps before the model changes anyone's access or forecast.",
   "when": [

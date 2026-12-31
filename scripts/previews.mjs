@@ -3,6 +3,7 @@
 //   node scripts/build.mjs --skill <skill>      calls this by itself for every PNG that is older than its diagram
 //   node scripts/previews.mjs --skill <skill> [type ...]
 // It also draws the pictures of the gallery cards: img/cards/<type>[-dark][@2x].webp, each fits 520 x 320 (or twice that).
+// And the pictures the main page and the guide pages show first: img/main/<diagram>[-dark]-<1200|1800>.webp.
 // Reads the SVG pictures of the last build (_site/pics), writes img/previews/*.png and source.json (the hash of the
 // SVG each PNG was made from). Uses the skill's own headless Chrome / Edge renderer; commit the result.
 import fs from 'node:fs';
@@ -22,9 +23,16 @@ const pics = path.join(here, '_site', 'pics'), out = path.join(here, 'img', 'pre
 fs.mkdirSync(out, { recursive: true });
 const names = argv.length ? argv : fs.readdirSync(pics).filter((f) => /^[a-z0-9-]+\.svg$/.test(f) && !/-(dark|transparent)\.svg$/.test(f)).map((f) => f.slice(0, -4));
 const source = fs.existsSync(stamp) ? JSON.parse(fs.readFileSync(stamp, 'utf8')) : {};
+if (names.some((n) => fs.readFileSync(path.join(pics, n + '.svg'), 'utf8').includes('data-archistry-fonts="small"'))) {
+  console.error('The pictures in _site already carry the small fonts of the site, so their hashes would be wrong. Run scripts/build.mjs: it draws every preview that is out of date.'); process.exit(1);
+}
+// only what is older than its drawing, or missing, is drawn again; delete a picture to have it drawn anew
+const read = (n) => fs.readFileSync(path.join(pics, n + '.svg'), 'utf8');
+const hash = (...all) => { const h = crypto.createHash('sha256'); for (const n of all) h.update(read(n)); return h.digest('hex').slice(0, 16); };
+const old = names.filter((n) => source[n] !== hash(n) || !fs.existsSync(path.join(out, n + '.png')));
 let bytes = 0;
-for (let k = 0; k < names.length; k += 10) {
-  const part = names.slice(k, k + 10).map((name) => {
+for (let k = 0; k < old.length; k += 10) {
+  const part = old.slice(k, k + 10).map((name) => {
     const svg = fs.readFileSync(path.join(pics, name + '.svg'), 'utf8');
     const m = svg.match(/<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"/);
     return { name, svg, width: +m[1], height: +m[2], scale: (name === 'how-it-works' ? 1400 : 800) / +m[1], format: 'png' };
@@ -47,7 +55,7 @@ function webp(jobs) {
   } finally { try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* best effort */ } }
 }
 const cards = path.join(here, 'img', 'cards'), cstamp = path.join(cards, 'source.json'); fs.mkdirSync(cards, { recursive: true });
-const csource = fs.existsSync(cstamp) ? JSON.parse(fs.readFileSync(cstamp, 'utf8')) : {}, types = names.filter((n) => n !== 'how-it-works');
+const csource = fs.existsSync(cstamp) ? JSON.parse(fs.readFileSync(cstamp, 'utf8')) : {}, types = names.filter((n) => n !== 'how-it-works' && (csource[n] !== hash(n, n + '-dark') || ['', '@2x', '-dark', '-dark@2x'].some((x) => !fs.existsSync(path.join(cards, n + x + '.webp')))));
 let cbytes = 0;
 for (let k = 0; k < types.length; k += 5) {
   const jobs = [];
@@ -62,5 +70,19 @@ for (let k = 0; k < types.length; k += 5) {
   webp(jobs).forEach((b, i) => { fs.writeFileSync(path.join(cards, jobs[i].file), b); cbytes += b.length; });
 }
 fs.writeFileSync(cstamp, JSON.stringify(Object.fromEntries(Object.entries(csource).sort()), null, 1) + '\n');
+const first = path.join(here, 'img', 'main'), fstamp = path.join(first, 'source.json'); fs.mkdirSync(first, { recursive: true });
+const fsource = fs.existsSync(fstamp) ? JSON.parse(fs.readFileSync(fstamp, 'utf8')) : {}, shown = names.filter((n) => fsource[n] !== hash(n, n + '-dark') || ['', '-dark'].some((t) => [1200, 1800].some((w) => !fs.existsSync(path.join(first, `${n}${t}-${w}.webp`)))));
+let fbytes = 0;
+for (let k = 0; k < shown.length; k += 4) {
+  const jobs = [];
+  for (const n of shown.slice(k, k + 4)) for (const t of ['', '-dark']) {
+    const svg = read(n + t), m = svg.match(/<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"/);
+    for (const w of [1200, 1800]) jobs.push({ svg, w, h: Math.round((w * m[2]) / m[1]), file: `${n}${t}-${w}.webp` });
+  }
+  webp(jobs).forEach((b, i) => { fs.writeFileSync(path.join(first, jobs[i].file), b); fbytes += b.length; });
+  for (const n of shown.slice(k, k + 4)) fsource[n] = hash(n, n + '-dark');
+}
+fs.writeFileSync(fstamp, JSON.stringify(Object.fromEntries(Object.entries(fsource).sort()), null, 1) + '\n');
+console.log(`wrote ${shown.length * 4} first pictures to img/main/  (${(fbytes / 1024).toFixed(0)} KB)`);
 console.log(`wrote ${types.length * 4} card pictures to img/cards/  (${(cbytes / 1024).toFixed(0)} KB)`);
-console.log(`wrote ${names.length} previews to img/previews/  (${(bytes / 1024).toFixed(0)} KB)`);
+console.log(`wrote ${old.length} previews to img/previews/  (${(bytes / 1024).toFixed(0)} KB)`);

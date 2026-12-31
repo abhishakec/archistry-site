@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Role Hierarchy Diagram Example and Guide",
   "h1": "Salesforce role hierarchy diagram",
+  "lead": "Show how record access rolls up from reps to managers.",
   "description": "A sales and service role hierarchy example with user counts and a partner role, showing how record access rolls up when org-wide defaults are Private.",
   "answer": "Why can a manager open a record that a colleague cannot? Often the answer is the role hierarchy. A diagram of it shows how record access rolls up, so that a user can generally reach records owned by or shared with people in roles below.",
   "when": [

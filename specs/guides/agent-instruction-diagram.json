@@ -1,6 +1,7 @@
 {
   "title": "Agentforce Instruction Diagram for One Subagent",
   "h1": "Agentforce agent instruction diagram",
+  "lead": "Show the steps, actions and guardrails inside one subagent.",
   "description": "Design one Agentforce subagent step by step: instructions, actions, prompt templates, guardrails and handoff, shown with an Order Status example.",
   "answer": "An agent instruction diagram shows what happens inside one Agentforce subagent, formerly called a topic. It separates the steps where the model reasons from fixed actions and prompt templates, and lists the guardrails, so the team can review behaviour before and after building it.",
   "when": [

@@ -1,6 +1,7 @@
 {
   "title": "Requirements Traceability Matrix for Salesforce (RTM)",
   "h1": "Salesforce requirements traceability matrix",
+  "lead": "Prove that every requirement is built and tested.",
   "description": "An RTM example for Salesforce: each requirement linked to user stories, test cases and SIT, UAT and regression results, with the gaps shown clearly.",
   "answer": "Is every requirement built and tested? A requirements traceability matrix (RTM) answers by linking each requirement to its user stories, test cases and current results. Gaps become visible: a need with no story, a story with no test, or a failure still open before go-live.",
   "when": [

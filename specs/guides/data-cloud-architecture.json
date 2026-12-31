@@ -1,6 +1,7 @@
 {
   "title": "Data Cloud Architecture Diagram Example (Data 360)",
   "h1": "Salesforce Data Cloud architecture diagram",
+  "lead": "Follow customer data from its source to activation.",
   "description": "A layered Data Cloud architecture from sources to activation, with ingestion, zero copy, identity resolution, companion orgs and analytics on one page.",
   "answer": "Data Cloud, now also called Data 360, pulls customer data from many places into one governed model. An architecture diagram of it traces that route from sources to analytics, agents and campaigns, and makes clear which data is copied and which stays where it is.",
   "when": [

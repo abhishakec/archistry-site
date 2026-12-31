@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Swimlane Diagram: Quote to Order Example",
   "h1": "Salesforce swimlane process diagram",
+  "lead": "Show who does each step, in what order, and where they decide.",
   "description": "A BPMN-style swimlane example for quote to order, with a discount approval, credit check and SAP handover. See what to draw and which mistakes to avoid.",
   "answer": "A business process detail diagram shows one sub-process step by step, with a swimlane for each role or system and a diamond for each decision. It settles who does what, and what happens when the answer is no, before anyone builds the automation.",
   "when": [

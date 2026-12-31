@@ -1,6 +1,7 @@
 {
   "title": "Salesforce Branching Strategy: Releases and Hotfixes",
   "h1": "Salesforce branching strategy diagram",
+  "lead": "Show your Git branches and how changes merge between them.",
   "description": "See a Salesforce git branching strategy drawn lane by lane: feature, develop, release, main and hotfix, with where each merge deploys and how fixes return.",
   "answer": "A branching strategy diagram shows which git branches a Salesforce team keeps and how changes merge between them. It settles where work starts, which branch deploys to which org and how an urgent production fix gets back into current work without being lost.",
   "when": [

@@ -1,6 +1,7 @@
 {
   "title": "Lead to Cash Process Diagram: Salesforce Overview",
   "h1": "Lead to cash process diagram",
+  "lead": "Show the whole process on one page, stage by stage, with owners.",
   "description": "A one-page lead to cash example for Salesforce and ERP, with team lanes, system colours and a link to the detailed quote to order map.",
   "answer": "A business process overview shows the main stages of an end-to-end process on one page, such as lead to cash, and which team owns each. Sponsors use it to agree the boundaries of a programme before anyone argues about individual steps.",
   "when": [

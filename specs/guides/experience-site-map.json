@@ -1,6 +1,7 @@
 {
   "title": "Experience Cloud Site Map Example for Portals",
   "h1": "Experience Cloud site map",
+  "lead": "Plan every page of your site, and who can see it.",
   "description": "A customer and partner portal site map with guest, customer and partner pages and the components on each. Plan your Experience Cloud build and access.",
   "answer": "An Experience Cloud site map shows the pages of a portal, how they are grouped, who can open each one and what sits on it. It settles audiences and scope early, which matters because page visibility, licences and record sharing all follow from those choices.",
   "when": [
